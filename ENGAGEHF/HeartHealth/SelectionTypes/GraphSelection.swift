@@ -42,6 +42,15 @@ enum GraphSelection: CaseIterable, Identifiable, CustomStringConvertible, Equata
         }
     }
     
+    var historyActionTitle: LocalizedStringResource {
+        switch self {
+        case .symptoms: "View symptom history"
+        case .weight: "View weight history"
+        case .heartRate: "View heart rate history"
+        case .bloodPressure: "View blood pressure history"
+        }
+    }
+
     var localizedEmptyHistoryWarning: String {
         switch self {
         case .symptoms: String(localized: "symptomsMissing")

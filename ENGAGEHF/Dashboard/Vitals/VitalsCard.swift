@@ -11,9 +11,9 @@ import SwiftUI
 
 
 struct VitalsCard: View {
-    /// Identifies the card to assistive technologies, and is not shown to the participant.
+    /// Names the measurement and identifies its value to assistive technologies.
     let type: String
-    /// Passed in whole rather than composed around ``type``, which is not a localizable value.
+    /// Passed in whole rather than composed around ``type`` so each language can phrase the sentence.
     let emptyStateDescription: LocalizedStringKey
     let units: String
     let measurement: (value: String, date: String)?
@@ -25,6 +25,10 @@ struct VitalsCard: View {
     var body: some View {
         StudyApplicationListCard {
             VStack(alignment: .center, spacing: 7) {
+                Text(LocalizedStringKey(type))
+                    .font(.subheadline.weight(.semibold))
+                    // The measurement's own label already names the type.
+                    .accessibilityHidden(measurement != nil)
                 if let measurement {
                     DisplayMeasurement(
                         quantity: measurement.value,
@@ -42,7 +46,7 @@ struct VitalsCard: View {
                         .multilineTextAlignment(.center)
                 }
             }
-                .frame(maxWidth: .infinity, idealHeight: cardHeight, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, minHeight: cardHeight, maxHeight: .infinity)
         }
     }
 }

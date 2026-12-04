@@ -50,7 +50,8 @@ struct MeasurementListSection: View {
                 }
             },
             header: {
-                MeasurementListHeader(for: type)
+                Text("All Data")
+                    .font(.title3.bold())
                     .padding(.horizontal, -16)
             }
         )

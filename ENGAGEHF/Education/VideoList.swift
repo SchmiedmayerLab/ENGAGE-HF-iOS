@@ -20,6 +20,7 @@ struct VideoList: View {
                 ForEach(videoCollections.sorted(by: { $0.orderIndex < $1.orderIndex })) { videoCollection in
                     StudyApplicationListCard {
                         VideoListSection(
+                            sectionId: videoCollection.id,
                             title: videoCollection.title,
                             subtitle: videoCollection.description,
                             videos: videoCollection.videos
@@ -28,7 +29,8 @@ struct VideoList: View {
                         .accessibilityIdentifier("Video Section: \(videoCollection.title)")
                 }
             }
-                .padding()
+                .systemHorizontalMargins()
+                .padding(.vertical)
         }
             .background(Color(.systemGroupedBackground))
     }

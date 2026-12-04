@@ -11,8 +11,56 @@ import GroveViews
 import SwiftUI
 
 
+private struct ScanBrightness: UIViewRepresentable {
+    final class ScreenView: UIView {
+        private weak var adjustedScreen: UIScreen?
+        private var originalBrightness: CGFloat = 0
+        var isActive = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            updateBrightness()
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            updateBrightness()
+        }
+
+        func updateBrightness() {
+            let screen = isActive ? window?.windowScene?.screen : nil
+            guard adjustedScreen !== screen else {
+                return
+            }
+            adjustedScreen?.brightness = originalBrightness
+            adjustedScreen = screen
+            if let screen {
+                originalBrightness = screen.brightness
+                screen.brightness = 1
+            }
+        }
+    }
+
+    let isActive: Bool
+
+    static func dismantleUIView(_ view: ScreenView, coordinator: ()) {
+        view.isActive = false
+        view.updateBrightness()
+    }
+
+    func makeUIView(context: Context) -> ScreenView {
+        ScreenView()
+    }
+
+    func updateUIView(_ view: ScreenView, context: Context) {
+        view.isActive = isActive
+        view.updateBrightness()
+    }
+}
+
+
 struct QRCodeShareView: View {
-    @State private var originalBrightness: CGFloat = UIScreen.main.brightness
+    @Environment(\.scenePhase) private var scenePhase
     @State private var qrCodeImage: UIImage?
     
     let url: String
@@ -59,11 +107,10 @@ struct QRCodeShareView: View {
             .task(id: url) {
                 qrCodeImage = generateQRCode(from: url)
             }
-            .onAppear {
-                UIScreen.main.brightness = 1.0
-            }
-            .onDisappear {
-                UIScreen.main.brightness = originalBrightness
+            .background {
+                ScanBrightness(isActive: scenePhase == .active && qrCodeImage != nil)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
     }
     

@@ -79,13 +79,25 @@ final class AddMeasurementUITests: XCTestCase {
         )
     }
     
-    func testSymptomsAddingDisabled() throws {
+    func testSymptomsOffersVitalMeasurements() throws {
         let app = XCUIApplication()
         
         _ = app.staticTexts["Home"].waitForExistence(timeout: 5)
-        app.goToHeartHealth(segment: "Symptoms", header: "Overall Score")
-        
-        XCTAssertFalse(app.buttons["Add Measurement: Symptom Score"].exists)
+        app.buttons["Heart Health"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Symptoms"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Symptoms"].isSelected)
+
+        let add = app.buttons["Add Measurement"]
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        add.tap()
+        for type in ["Body Weight", "Heart Rate", "Blood Pressure", "Symptom Survey"] {
+            XCTAssertTrue(app.buttons[type].exists)
+        }
+        XCTAssertFalse(app.buttons["Symptom Score"].exists)
+        app.buttons["Body Weight"].tap()
+        XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 5))
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["Add Measurement: Body Weight"].waitForExistence(timeout: 5))
     }
 }
 
@@ -98,8 +110,8 @@ extension XCUIApplication {
     ) throws {
         goToHeartHealth(segment: id.short, header: id.full)
         
-        let addMeasurement = buttons["Add Measurement: \(id.short)"]
-        scrollToElement(addMeasurement)
+        let addMeasurement = buttons["Add Measurement: \(id.full)"]
+        XCTAssertTrue(addMeasurement.waitForExistence(timeout: 5))
         addMeasurement.tap()
 
         staticTexts[id.full].assertExists()

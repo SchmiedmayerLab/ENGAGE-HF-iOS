@@ -12,7 +12,7 @@ import SwiftUI
 struct ScheduleSummary: View {
     let schedule: [DoseSchedule]
     let unit: String
-    let label: String
+    let label: LocalizedStringKey
     
     
     var body: some View {
@@ -56,6 +56,6 @@ struct ScheduleSummary: View {
     ScheduleSummary(
         schedule: [DoseSchedule(frequency: 2, quantity: [25])],
         unit: "mg",
-        label: "Test Schedule:"
+        label: LocalizedStringKey(stringLiteral: "Test Schedule:")
     )
 }

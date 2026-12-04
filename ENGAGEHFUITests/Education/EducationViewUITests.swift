@@ -33,6 +33,54 @@ final class EducationViewUITests: XCTestCase {
     }
     
     
+    func testSelectedVideoSurvivesRotation() {
+        let device = XCUIDevice.shared
+        let original = device.orientation
+        defer { device.orientation = original.isLandscape ? original : .portrait }
+        device.orientation = .portrait
+
+        let app = XCUIApplication()
+        app.goTo(tab: "Education")
+        let window = app.windows.firstMatch
+        let portraitSize = window.frame.size
+        let title = "No Description"
+        // Wide layouts show the video beside the library and name it in the pane; compact layouts push it with a navigation title.
+        let paneTitle = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "Video Pane Title", title)).firstMatch
+        let navigationTitle = app.navigationBars[title].firstMatch
+        func showsDetail() -> Bool {
+            navigationTitle.waitForExistence(timeout: 5) || paneTitle.waitForExistence(timeout: 1)
+        }
+        let row = app.staticTexts["Thumbnail Overlay Title: \(title)"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+        XCTAssertTrue(showsDetail())
+        let players = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "EducationPlayer-"))
+        let player = players.firstMatch
+        XCTAssertTrue(player.waitForExistence(timeout: 5))
+        let playerID = player.identifier
+        device.orientation = .landscapeLeft
+        let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            window.frame.width > window.frame.height
+        }, object: window)
+        XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 8), .completed)
+        XCTAssertTrue(showsDetail())
+        XCTAssertTrue(players.matching(identifier: playerID).firstMatch.waitForExistence(timeout: 5))
+        device.orientation = .portrait
+        let portrait = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            window.frame.size == portraitSize
+        }, object: window)
+        XCTAssertEqual(XCTWaiter.wait(for: [portrait], timeout: 8), .completed)
+        XCTAssertTrue(showsDetail())
+        XCTAssertTrue(players.matching(identifier: playerID).firstMatch.waitForExistence(timeout: 5))
+        if !paneTitle.exists {
+            let back = app.buttons["BackButton"]
+            XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 5))
+            back.tap()
+            XCTAssertTrue(row.waitForExistence(timeout: 5))
+            XCTAssertTrue(row.isHittable)
+        }
+    }
+
     func testLongDescriptionVideoView() async throws {
         try XCTSkipIf(Self.skipVideoTestsOnCI, "Skipping test due to an issue loading videos from the CI system; should be run locally.")
         

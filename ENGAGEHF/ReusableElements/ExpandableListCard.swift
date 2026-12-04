@@ -13,7 +13,7 @@ struct ExpandableListCard<Label: View, Content: View>: View {
     let label: () -> Label
     let content: () -> Content
     
-    @State private var isExpanded = false
+    @Binding private var isExpanded: Bool
     
     
     var body: some View {
@@ -38,9 +38,11 @@ struct ExpandableListCard<Label: View, Content: View>: View {
     
     
     init(
+        isExpanded: Binding<Bool>,
         @ViewBuilder label: @escaping () -> Label,
         @ViewBuilder content: @escaping () -> Content
     ) {
+        self._isExpanded = isExpanded
         self.label = label
         self.content = content
     }

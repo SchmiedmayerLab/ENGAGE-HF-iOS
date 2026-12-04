@@ -16,6 +16,10 @@ struct RecentVitalsSection: View {
     @Environment(NavigationManager.self) private var navigationManager
     @Environment(VitalsManager.self) private var vitalsManager
     @Environment(HealthMeasurements.self) private var measurements
+    @ScaledMetric(relativeTo: .largeTitle) private var maxTileHeight: CGFloat = 260
+
+    /// Arranges the cards as square tiles in this many columns instead of the compact stack.
+    var tileColumns: Int?
 
     
     private var massUnits: HKUnit {
@@ -64,38 +68,20 @@ struct RecentVitalsSection: View {
     var body: some View {
         Section(
             content: {
-                VStack {
-                    HStack {
-                        VitalsCard(
-                            type: "Weight",
-                            emptyStateDescription: "No recent weight measurement available",
-                            units: massUnits.unitString,
-                            measurement: weightMeasurement
-                        )
-                        .onTapGesture {
-                            navigationManager.selectedTab = .heart
-                            navigationManager.heartHealthVitalSelection = .weight
-                        }
-                        VitalsCard(
-                            type: "Heart Rate",
-                            emptyStateDescription: "No recent heart rate measurement available",
-                            units: "BPM",
-                            measurement: heartRateMeasurement
-                        )
-                        .onTapGesture {
-                            navigationManager.selectedTab = .heart
-                            navigationManager.heartHealthVitalSelection = .heartRate
-                        }
+                if let tileColumns {
+                    // Beside the messages the tiles stay square; alone in one row they are capped so they do not grow too tall.
+                    VitalsTileLayout(columns: tileColumns, spacing: 12, maxTileHeight: tileColumns > 2 ? maxTileHeight : .infinity) {
+                        weightCard
+                        heartRateCard
+                        bloodPressureCard
                     }
-                    VitalsCard(
-                        type: "Blood Pressure",
-                        emptyStateDescription: "No recent blood pressure measurement available",
-                        units: "mmHg",
-                        measurement: bloodPressureMeasurement
-                    )
-                    .onTapGesture {
-                        navigationManager.selectedTab = .heart
-                        navigationManager.heartHealthVitalSelection = .bloodPressure
+                } else {
+                    VStack {
+                        HStack {
+                            weightCard
+                            heartRateCard
+                        }
+                        bloodPressureCard
                     }
                 }
             },
@@ -112,6 +98,42 @@ struct RecentVitalsSection: View {
                 }
             }
         )
+    }
+
+    private var weightCard: some View {
+        VitalsCard(
+            type: "Weight",
+            emptyStateDescription: "No recent weight measurement available",
+            units: massUnits.unitString,
+            measurement: weightMeasurement
+        )
+        .onTapGesture {
+            navigationManager.showVital(.weight)
+        }
+    }
+
+    private var heartRateCard: some View {
+        VitalsCard(
+            type: "Heart Rate",
+            emptyStateDescription: "No recent heart rate measurement available",
+            units: "BPM",
+            measurement: heartRateMeasurement
+        )
+        .onTapGesture {
+            navigationManager.showVital(.heartRate)
+        }
+    }
+
+    private var bloodPressureCard: some View {
+        VitalsCard(
+            type: "Blood Pressure",
+            emptyStateDescription: "No recent blood pressure measurement available",
+            units: "mmHg",
+            measurement: bloodPressureMeasurement
+        )
+        .onTapGesture {
+            navigationManager.showVital(.bloodPressure)
+        }
     }
     
     

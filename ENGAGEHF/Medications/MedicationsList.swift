@@ -11,6 +11,7 @@ import SwiftUI
 
 
 struct MedicationsList: View {
+    @Binding private var expandedIDs: [String]
     let containsRecommendations: Bool
     let currentlyTakenMedications: [MedicationDetails]
     let notCurrentlyTakenMedications: [MedicationDetails]
@@ -22,19 +23,22 @@ struct MedicationsList: View {
                 if !currentlyTakenMedications.isEmpty {
                     MedicationSection(
                         header: String(localized: "Current Medications", comment: "Medication section header"),
-                        medications: currentlyTakenMedications
+                        medications: currentlyTakenMedications,
+                        expandedIDs: $expandedIDs
                     )
                 }
                 if !notCurrentlyTakenMedications.isEmpty {
                     MedicationSection(
                         header: String(localized: "Medications That May Help", comment: "Medication section header"),
-                        medications: notCurrentlyTakenMedications
+                        medications: notCurrentlyTakenMedications,
+                        expandedIDs: $expandedIDs
                     )
                 }
                 ColorLegend()
             }
                 .expandableCardListStyle()
                 .headerProminence(.increased)
+                .systemTrailingMarginBesideRail()
         } else {
             ContentUnavailableView("No medication recommendations", systemImage: "pill.fill")
                 .background(Color(.systemGroupedBackground))
@@ -42,12 +46,10 @@ struct MedicationsList: View {
     }
     
     
-    init(medications: [MedicationDetails]) {
-        // A medication is marked as currently being taken if it contains a non-zero dosage schedule.
-        self.currentlyTakenMedications = medications.filter { !$0.dosageInformation.currentDailyIntake.isZero }
-        
-        // A medication is marked as not currenlty being taken if it does not contain a dosage schedule.
-        self.notCurrentlyTakenMedications = medications.filter { $0.dosageInformation.currentDailyIntake.isZero }
+    init(medications: [MedicationDetails], expandedIDs: Binding<[String]>) {
+        self._expandedIDs = expandedIDs
+        self.currentlyTakenMedications = medications.currentlyTaken
+        self.notCurrentlyTakenMedications = medications.notCurrentlyTaken
         
         // Flag for easily determining whether the ViewModel is empty or not.
         self.containsRecommendations = !self.currentlyTakenMedications.isEmpty || !self.notCurrentlyTakenMedications.isEmpty
@@ -55,7 +57,20 @@ struct MedicationsList: View {
 }
 
 
+extension [MedicationDetails] {
+    /// A medication is currently taken if its dosage schedule has a non-zero daily intake.
+    var currentlyTaken: [MedicationDetails] {
+        filter { !$0.dosageInformation.currentDailyIntake.isZero }
+    }
+
+    var notCurrentlyTaken: [MedicationDetails] {
+        filter { $0.dosageInformation.currentDailyIntake.isZero }
+    }
+}
+
+
 #Preview {
+    @Previewable @State var expandedIDs: [String] = []
     MedicationsList(
         medications: [
             MedicationDetails(
@@ -77,7 +92,8 @@ struct MedicationsList: View {
                     unit: "mg"
                 )
             )
-        ]
+        ],
+        expandedIDs: $expandedIDs
     )
         .previewWith(standard: ENGAGEHFStandard()) {
             MedicationsManager()

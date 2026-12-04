@@ -12,20 +12,19 @@ import SwiftUI
 struct MedicationSection: View {
     let header: String
     let medications: [MedicationDetails]
+    @Binding var expandedIDs: [String]
     
     
     var body: some View {
         ExpandableSection(
             content: {
                 ForEach(medications.sorted(by: { $0.type > $1.type })) { medication in
-                    ExpandableListCard(
-                        label: {
-                            RecommendationSummary(medication: medication)
-                        },
-                        content: {
-                            MedicationRowContent(medication: medication)
-                        }
-                    )
+                    ExpandableListCard(isExpanded: expansion(for: medication.id)) {
+                        RecommendationSummary(medication: medication)
+                    } content: {
+                        MedicationRowContent(medication: medication)
+                    }
+                    .id(medication.id)
                 }
             },
             header: {
@@ -34,10 +33,22 @@ struct MedicationSection: View {
             }
         )
     }
+
+    private func expansion(for id: String) -> Binding<Bool> {
+        Binding {
+            expandedIDs.contains(id)
+        } set: { expanded in
+            expandedIDs.removeAll { $0 == id }
+            if expanded {
+                expandedIDs.append(id)
+            }
+        }
+    }
 }
 
 
 #Preview {
+    @Previewable @State var expandedIDs: [String] = []
     List {
         MedicationSection(
             header: "Current Medications",
@@ -61,7 +72,8 @@ struct MedicationSection: View {
                         unit: "mg"
                     )
                 )
-            ]
+            ],
+            expandedIDs: $expandedIDs
         )
     }
 }
