@@ -36,7 +36,7 @@ final class HomeViewUITests: XCTestCase {
         
         // Test Home tab button
         XCTAssert(app.buttons["Home"].exists)
-        app.buttons["Home"].tap()
+        app.buttons["Home"].firstMatch.tap()
         
         // Make sure greeting and title appear, indicating we're in the correct view
         XCTAssert(app.staticTexts["Home"].exists)
