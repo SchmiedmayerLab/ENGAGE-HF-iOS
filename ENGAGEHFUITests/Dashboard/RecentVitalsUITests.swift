@@ -54,7 +54,7 @@ final class RecentVitalsUITests: XCTestCase {
         
         // Make sure we're on the home screen
         XCTAssert(app.buttons["Home"].waitForExistence(timeout: 2.0))
-        app.buttons["Home"].tap()
+        app.buttons["Home"].firstMatch.tap()
         
         XCTAssert(app.navigationBars.buttons["More"].exists)
         app.navigationBars.buttons["More"].tap()
@@ -96,7 +96,7 @@ final class RecentVitalsUITests: XCTestCase {
         
         // Make sure we're on the home screen
         XCTAssert(app.buttons["Home"].waitForExistence(timeout: 2.0))
-        app.buttons["Home"].tap()
+        app.buttons["Home"].firstMatch.tap()
         
         XCTAssert(app.navigationBars.buttons["More"].exists)
         app.navigationBars.buttons["More"].tap()

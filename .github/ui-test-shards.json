@@ -38,6 +38,18 @@
         "ENGAGEHFUITests/EducationViewUITests",
         "ENGAGEHFUITests/LaunchTests"
       ]
+    },
+    {
+      "name": "iPad",
+      "shard": "05",
+      "destination": "platform=iOS Simulator,name=iPad Pro 13-inch (M5)",
+      "tests": [
+        "ENGAGEHFUITests/HeartHealthUITests/testOverviewOnWideLayouts",
+        "ENGAGEHFUITests/MedicationsUITests",
+        "ENGAGEHFUITests/EducationViewUITests",
+        "ENGAGEHFUITests/HomeViewUITests",
+        "ENGAGEHFUITests/MessagesUITests"
+      ]
     }
   ]
 }

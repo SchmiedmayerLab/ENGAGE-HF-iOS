@@ -20,15 +20,18 @@ destination="$3"
 
 : "${RUNNER_TEMP:?RUNNER_TEMP must be set}"
 
+# The four shards without a destination run every UI test once on the default device. Shards with
+# their own destination run a subset again on another device, such as the wide layouts on iPad.
 jq -e '
     .shards as $shards
-    | ($shards | length) == 4
-    and ($shards | map(.name) | unique | length) == 4
-    and ($shards | map(.shard) | unique | length) == 4
+    | ($shards | map(select(has("destination") | not)) | length) == 4
+    and ($shards | map(.name) | unique | length) == ($shards | length)
+    and ($shards | map(.shard) | unique | length) == ($shards | length)
     and all(
         $shards[];
         (.name | type == "string" and length > 0)
         and (.shard | type == "string" and length > 0)
+        and ((has("destination") | not) or (.destination | type == "string" and length > 0))
         and (.tests | type == "array" and length > 0)
         and all(.tests[]; type == "string" and length > 0)
     )
@@ -40,6 +43,7 @@ trap 'rm -rf "$validation_dir"' EXIT
 enumerated_tests="$validation_dir/enumerated-tests.json"
 normalized_tests="$validation_dir/normalized-tests.txt"
 selectors="$validation_dir/selectors.txt"
+device_selectors="$validation_dir/device-selectors.txt"
 
 xcodebuild \
     test-without-building \
@@ -56,7 +60,8 @@ jq -r '
     | select(endswith("()"))
     | sub("\\(\\)$"; "")
 ' "$enumerated_tests" | sort -u > "$normalized_tests"
-jq -r '.shards[].tests[]' "$manifest_path" | sort > "$selectors"
+jq -r '.shards[] | select(has("destination") | not) | .tests[]' "$manifest_path" | sort > "$selectors"
+jq -r '.shards[] | select(has("destination")) | .tests[]' "$manifest_path" | sort > "$device_selectors"
 
 validation_failed=false
 
@@ -85,10 +90,10 @@ while IFS= read -r selector; do
         echo "Shard selector does not match an enabled UI test: $selector" >&2
         validation_failed=true
     fi
-done < "$selectors"
+done < <(cat "$selectors" "$device_selectors")
 
 if [[ "$validation_failed" == true ]]; then
     exit 1
 fi
 
-echo "Validated $(wc -l < "$normalized_tests" | tr -d ' ') enabled UI tests across four shards."
+echo "Validated $(wc -l < "$normalized_tests" | tr -d ' ') enabled UI tests across four shards and $(wc -l < "$device_selectors" | tr -d ' ') selectors on other devices."

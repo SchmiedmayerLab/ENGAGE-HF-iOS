@@ -139,6 +139,12 @@ final class MessagesUITests: XCTestCase {
         // Make sure we arrive at the video player view
         XCTAssert(app.staticTexts["No Description"].exists)
         
+        // Wide layouts show the video beside the library, so there is no navigation back to it.
+        if app.windows.firstMatch.horizontalSizeClass == .regular {
+            XCTAssert(app.staticTexts.matching(identifier: "Video Pane Title").firstMatch.exists)
+            XCTAssert(app.staticTexts["Education"].exists)
+            return
+        }
         // Make sure we navigate back to education tab from video player view
         XCTAssert(app.buttons["Education"].exists)
         app.navigationBars.buttons["Education"].tap()
