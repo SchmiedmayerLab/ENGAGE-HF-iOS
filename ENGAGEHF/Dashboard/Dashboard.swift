@@ -19,7 +19,9 @@ struct Dashboard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(MessageManager.self) private var messageManager
     @State private var isFolded = false
+    // periphery:ignore - Periphery 3.8 does not count uses through the binding.
     @State private var measurementType = GraphSelection.symptoms
+    // periphery:ignore - Periphery 3.8 does not count uses through the binding.
     @State private var addingMeasurement: GraphSelection?
 
     private var isWide: Bool {

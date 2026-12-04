@@ -18,6 +18,7 @@ struct HeartHealth: View {
     @Environment(NavigationManager.self) private var navigationManager
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    // periphery:ignore - Periphery 3.8 does not count uses through the binding.
     @State private var addingMeasurement: GraphSelection?
     @State private var chartSheet: HeartHealthChartSheet?
     @State private var symptomsType = SymptomsType.overall
