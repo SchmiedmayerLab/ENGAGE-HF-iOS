@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		814C9738FFB74E7F850ADF93 /* questionnaires.json in Resources */ = {isa = PBXBuildFile; fileRef = F86B285B15A9424AB4CF7681 /* questionnaires.json */; };
 		2F49B7762980407C00BCB272 /* Grove in Frameworks */ = {isa = PBXBuildFile; productRef = 2F49B7752980407B00BCB272 /* Grove */; };
 		2FB099AF2A875DF100B20952 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 2FB099AE2A875DF100B20952 /* FirebaseAuth */; };
 		2FB099B12A875DF100B20952 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2FB099B02A875DF100B20952 /* FirebaseFirestore */; };
@@ -61,7 +60,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		F86B285B15A9424AB4CF7681 /* questionnaires.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = questionnaires.json; path = "ENGAGE-HF-Firebase/functions/data/questionnaires.json"; sourceTree = SOURCE_ROOT; };
 		2FC94CD4298B0A1D009C8209 /* ENGAGEHF.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = ENGAGEHF.xctestplan; sourceTree = "<group>"; };
 		653A254D283387FE005D4D48 /* ENGAGEHF.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ENGAGEHF.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		653A255D28338800005D4D48 /* ENGAGEHFTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ENGAGEHFTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -145,7 +143,6 @@
 		653A2544283387FE005D4D48 = {
 			isa = PBXGroup;
 			children = (
-				F86B285B15A9424AB4CF7681 /* questionnaires.json */,
 				2FC94CD4298B0A1D009C8209 /* ENGAGEHF.xctestplan */,
 				6581C77E2EE26B4F00A9CAAF /* ENGAGEHF */,
 				6581C8312EE26B6200A9CAAF /* ENGAGEHFTests */,
@@ -338,7 +335,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				814C9738FFB74E7F850ADF93 /* questionnaires.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

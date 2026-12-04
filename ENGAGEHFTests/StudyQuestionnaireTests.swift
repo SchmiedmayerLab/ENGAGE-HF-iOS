@@ -77,8 +77,11 @@ final class StudyQuestionnaireTests: XCTestCase {
         }
     }
 
+    /// The forms the backend publishes, read from the checked-out backend so the tests follow its data without a copy.
     private func publishedForms() throws -> [String: ModelsR4.Questionnaire] {
-        let fixture = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "questionnaires", withExtension: "json"))
+        let fixture = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .appending(path: "../ENGAGE-HF-Firebase/functions/data/questionnaires.json")
         return try JSONDecoder().decode([String: ModelsR4.Questionnaire].self, from: Data(contentsOf: fixture))
     }
 
