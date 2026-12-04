@@ -19,6 +19,7 @@ import SwiftUI
 @Observable
 final class NavigationManager: Manager, @unchecked Sendable {
     struct VideoSelection: Hashable {
+        // periphery:ignore - Read through the synthesized Hashable conformance, so the same video in two sections is selected separately.
         let sectionId: String?
         let video: Video
     }

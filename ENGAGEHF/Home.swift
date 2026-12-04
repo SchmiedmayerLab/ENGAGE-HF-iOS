@@ -32,6 +32,7 @@ struct HomeView: View {
     @Environment(Account.self) private var account: Account?
     @Environment(PairedDevices.self) private var pairedDevices
 
+    // periphery:ignore - Periphery 3.8 does not count uses through the binding.
     @State private var presentingAccount = false
     
 

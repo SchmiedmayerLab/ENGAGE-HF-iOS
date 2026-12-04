@@ -14,6 +14,7 @@ import SwiftUI
 
 
 struct AccountSheet: View {
+    // periphery:ignore - Periphery 3.8 does not count uses through the binding.
     @State private var questionnaireId: String?
     
     var body: some View {
