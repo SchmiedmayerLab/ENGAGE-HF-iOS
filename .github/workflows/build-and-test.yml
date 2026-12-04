@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  UI_TEST_DESTINATION: 'platform=iOS Simulator,name=iPhone 17 Pro'
+  UI_TEST_DESTINATION: 'platform=iOS Simulator,name=iPhone 18 Pro'
   UI_TEST_PRODUCTS_PATH: .ci-cache/ENGAGEHF-UITests.xctestproducts
   FIREBASE_EXPORT_PATH: .ci-cache/firebase-export
 
