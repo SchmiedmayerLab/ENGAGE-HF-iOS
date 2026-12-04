@@ -8,10 +8,10 @@
 
 import FirebaseFirestore
 import Foundation
+import Grove
+import GroveAccount
+import GroveFirebaseAccount
 import os
-import Spezi
-import SpeziAccount
-import SpeziFirebaseAccount
 
 
 /// Medications Manager

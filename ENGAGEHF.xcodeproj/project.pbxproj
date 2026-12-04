@@ -7,39 +7,40 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		2F49B7762980407C00BCB272 /* Spezi in Frameworks */ = {isa = PBXBuildFile; productRef = 2F49B7752980407B00BCB272 /* Spezi */; };
+		814C9738FFB74E7F850ADF93 /* questionnaires.json in Resources */ = {isa = PBXBuildFile; fileRef = F86B285B15A9424AB4CF7681 /* questionnaires.json */; };
+		2F49B7762980407C00BCB272 /* Grove in Frameworks */ = {isa = PBXBuildFile; productRef = 2F49B7752980407B00BCB272 /* Grove */; };
 		2FB099AF2A875DF100B20952 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 2FB099AE2A875DF100B20952 /* FirebaseAuth */; };
 		2FB099B12A875DF100B20952 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2FB099B02A875DF100B20952 /* FirebaseFirestore */; };
-		2FB099B62A875E2B00B20952 /* SpeziHealthKitFHIR in Frameworks */ = {isa = PBXBuildFile; productRef = 2FB099B52A875E2B00B20952 /* SpeziHealthKitFHIR */; };
-		2FE5DC6729EDD894004B9AB4 /* SpeziContact in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC6629EDD894004B9AB4 /* SpeziContact */; };
-		2FE5DC7529EDD8E6004B9AB4 /* SpeziFirebaseAccount in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC7429EDD8E6004B9AB4 /* SpeziFirebaseAccount */; };
-		2FE5DC7729EDD8E6004B9AB4 /* SpeziFirebaseConfiguration in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC7629EDD8E6004B9AB4 /* SpeziFirebaseConfiguration */; };
-		2FE5DC7929EDD8E6004B9AB4 /* SpeziFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC7829EDD8E6004B9AB4 /* SpeziFirestore */; };
-		2FE5DC8429EDD934004B9AB4 /* SpeziQuestionnaire in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC8329EDD934004B9AB4 /* SpeziQuestionnaire */; };
+		2FB099B62A875E2B00B20952 /* FHIRModelsExtensions in Frameworks */ = {isa = PBXBuildFile; productRef = 2FB099B52A875E2B00B20952 /* FHIRModelsExtensions */; };
+		2FE5DC6729EDD894004B9AB4 /* GroveContact in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC6629EDD894004B9AB4 /* GroveContact */; };
+		2FE5DC7529EDD8E6004B9AB4 /* GroveFirebaseAccount in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC7429EDD8E6004B9AB4 /* GroveFirebaseAccount */; };
+		2FE5DC7729EDD8E6004B9AB4 /* GroveFirebaseConfiguration in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC7629EDD8E6004B9AB4 /* GroveFirebaseConfiguration */; };
+		2FE5DC7929EDD8E6004B9AB4 /* GroveFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC7829EDD8E6004B9AB4 /* GroveFirestore */; };
+		2FE5DC8429EDD934004B9AB4 /* GroveQuestionnaireFHIR in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC8329EDD934004B9AB4 /* GroveQuestionnaireFHIR */; };
 		95314B5C023446A49D67048B /* FHIRQuestionnaires in Frameworks */ = {isa = PBXBuildFile; productRef = EF6B3D6EE6104F0599B6BF1A /* FHIRQuestionnaires */; };
-		715E5924272048F1BC59087A /* SpeziQuestionnaireLegacy in Frameworks */ = {isa = PBXBuildFile; productRef = 3CC15ECDF9C54BC7A0F9E15E /* SpeziQuestionnaireLegacy */; };
-		2FE5DC8F29EDD980004B9AB4 /* SpeziViews in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC8E29EDD980004B9AB4 /* SpeziViews */; };
+		715E5924272048F1BC59087A /* GroveQuestionnaireUI in Frameworks */ = {isa = PBXBuildFile; productRef = 3CC15ECDF9C54BC7A0F9E15E /* GroveQuestionnaireUI */; };
+		2FE5DC8F29EDD980004B9AB4 /* GroveViews in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC8E29EDD980004B9AB4 /* GroveViews */; };
 		2FE5DC9929EDD9D9004B9AB4 /* XCTestExtensions in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC9829EDD9D9004B9AB4 /* XCTestExtensions */; };
 		2FE5DC9C29EDD9EF004B9AB4 /* XCTHealthKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC9B29EDD9EF004B9AB4 /* XCTHealthKit */; };
 		4DBDD3482BC073EF001FB0CA /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = 4DBDD3472BC073EF001FB0CA /* FirebaseFunctions */; };
-		56A0372B2E0AACD9001E2A00 /* SpeziAccount in Frameworks */ = {isa = PBXBuildFile; productRef = 56A0372A2E0AACD9001E2A00 /* SpeziAccount */; };
-		56A0372D2E0AACD9001E2A00 /* SpeziAccountPhoneNumbers in Frameworks */ = {isa = PBXBuildFile; productRef = 56A0372C2E0AACD9001E2A00 /* SpeziAccountPhoneNumbers */; };
+		56A0372B2E0AACD9001E2A00 /* GroveAccount in Frameworks */ = {isa = PBXBuildFile; productRef = 56A0372A2E0AACD9001E2A00 /* GroveAccount */; };
+		56A0372D2E0AACD9001E2A00 /* GroveAccountPhoneNumbers in Frameworks */ = {isa = PBXBuildFile; productRef = 56A0372C2E0AACD9001E2A00 /* GroveAccountPhoneNumbers */; };
 		56A037302E0AB395001E2A00 /* PhoneNumberKit in Frameworks */ = {isa = PBXBuildFile; productRef = 56A0372F2E0AB395001E2A00 /* PhoneNumberKit */; };
-		56E708352BB06B7100B08F0A /* SpeziLicense in Frameworks */ = {isa = PBXBuildFile; productRef = 56E708342BB06B7100B08F0A /* SpeziLicense */; };
+		56E708352BB06B7100B08F0A /* GroveLicense in Frameworks */ = {isa = PBXBuildFile; productRef = 56E708342BB06B7100B08F0A /* GroveLicense */; };
 		56E7083B2BB06F6F00B08F0A /* SwiftPackageList in Frameworks */ = {isa = PBXBuildFile; productRef = 56E7083A2BB06F6F00B08F0A /* SwiftPackageList */; };
-		65D39ABD2CE497630040BF71 /* SpeziNotifications in Frameworks */ = {isa = PBXBuildFile; productRef = 65D39ABC2CE497630040BF71 /* SpeziNotifications */; };
-		9733CFC62A8066DE001B7ABC /* SpeziOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC8029EDD91D004B9AB4 /* SpeziOnboarding */; };
+		65D39ABD2CE497630040BF71 /* GroveNotifications in Frameworks */ = {isa = PBXBuildFile; productRef = 65D39ABC2CE497630040BF71 /* GroveNotifications */; };
+		9733CFC62A8066DE001B7ABC /* GroveOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = 2FE5DC8029EDD91D004B9AB4 /* GroveOnboarding */; };
 		9739A0C62AD7B5730084BEA5 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 9739A0C52AD7B5730084BEA5 /* FirebaseStorage */; };
-		97D73D6A2AD860AD00B47FA0 /* SpeziFirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 97D73D692AD860AD00B47FA0 /* SpeziFirebaseStorage */; };
+		97D73D6A2AD860AD00B47FA0 /* GroveFirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 97D73D692AD860AD00B47FA0 /* GroveFirebaseStorage */; };
 		9B0723AB2C8F6AE700D901E5 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 9B0723AA2C8F6AE700D901E5 /* FirebaseMessaging */; };
-		A91D1F852DE1E72F0082407B /* SpeziBluetooth in Frameworks */ = {isa = PBXBuildFile; productRef = A91D1F842DE1E72F0082407B /* SpeziBluetooth */; };
-		A91D1F872DE1E72F0082407B /* SpeziBluetoothServices in Frameworks */ = {isa = PBXBuildFile; productRef = A91D1F862DE1E72F0082407B /* SpeziBluetoothServices */; };
-		A92F50642E63A2CB0051C0FD /* SpeziDevices in Frameworks */ = {isa = PBXBuildFile; productRef = A92F50632E63A2CB0051C0FD /* SpeziDevices */; };
-		A92F50662E63A2CB0051C0FD /* SpeziDevicesUI in Frameworks */ = {isa = PBXBuildFile; productRef = A92F50652E63A2CB0051C0FD /* SpeziDevicesUI */; };
-		A92F50682E63A2CB0051C0FD /* SpeziOmron in Frameworks */ = {isa = PBXBuildFile; productRef = A92F50672E63A2CB0051C0FD /* SpeziOmron */; };
-		A960D6A02E63978F004C6FED /* SpeziBluetooth in Frameworks */ = {isa = PBXBuildFile; productRef = A960D69F2E63978F004C6FED /* SpeziBluetooth */; };
-		A9A0BF032C13121D00B8F3F3 /* SpeziNumerics in Frameworks */ = {isa = PBXBuildFile; productRef = A9A0BF022C13121D00B8F3F3 /* SpeziNumerics */; };
-		A9D83F962B083794000D0C78 /* SpeziFirebaseAccountStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A9D83F952B083794000D0C78 /* SpeziFirebaseAccountStorage */; };
+		A91D1F852DE1E72F0082407B /* GroveBluetooth in Frameworks */ = {isa = PBXBuildFile; productRef = A91D1F842DE1E72F0082407B /* GroveBluetooth */; };
+		A91D1F872DE1E72F0082407B /* GroveBluetoothServices in Frameworks */ = {isa = PBXBuildFile; productRef = A91D1F862DE1E72F0082407B /* GroveBluetoothServices */; };
+		A92F50642E63A2CB0051C0FD /* GroveDevices in Frameworks */ = {isa = PBXBuildFile; productRef = A92F50632E63A2CB0051C0FD /* GroveDevices */; };
+		A92F50662E63A2CB0051C0FD /* GroveDevicesUI in Frameworks */ = {isa = PBXBuildFile; productRef = A92F50652E63A2CB0051C0FD /* GroveDevicesUI */; };
+		A92F50682E63A2CB0051C0FD /* GroveOmron in Frameworks */ = {isa = PBXBuildFile; productRef = A92F50672E63A2CB0051C0FD /* GroveOmron */; };
+		A960D6A02E63978F004C6FED /* GroveBluetooth in Frameworks */ = {isa = PBXBuildFile; productRef = A960D69F2E63978F004C6FED /* GroveBluetooth */; };
+		A9A0BF032C13121D00B8F3F3 /* GroveNumerics in Frameworks */ = {isa = PBXBuildFile; productRef = A9A0BF022C13121D00B8F3F3 /* GroveNumerics */; };
+		A9D83F962B083794000D0C78 /* GroveFirebaseAccountStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A9D83F952B083794000D0C78 /* GroveFirebaseAccountStorage */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +61,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F86B285B15A9424AB4CF7681 /* questionnaires.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = questionnaires.json; path = "ENGAGE-HF-Firebase/functions/data/questionnaires.json"; sourceTree = SOURCE_ROOT; };
 		2FC94CD4298B0A1D009C8209 /* ENGAGEHF.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = ENGAGEHF.xctestplan; sourceTree = "<group>"; };
 		653A254D283387FE005D4D48 /* ENGAGEHF.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ENGAGEHF.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		653A255D28338800005D4D48 /* ENGAGEHFTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ENGAGEHFTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -87,37 +89,37 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9733CFC62A8066DE001B7ABC /* SpeziOnboarding in Frameworks */,
-				A9A0BF032C13121D00B8F3F3 /* SpeziNumerics in Frameworks */,
-				A92F50662E63A2CB0051C0FD /* SpeziDevicesUI in Frameworks */,
+				9733CFC62A8066DE001B7ABC /* GroveOnboarding in Frameworks */,
+				A9A0BF032C13121D00B8F3F3 /* GroveNumerics in Frameworks */,
+				A92F50662E63A2CB0051C0FD /* GroveDevicesUI in Frameworks */,
 				2FB099AF2A875DF100B20952 /* FirebaseAuth in Frameworks */,
-				97D73D6A2AD860AD00B47FA0 /* SpeziFirebaseStorage in Frameworks */,
-				56A0372D2E0AACD9001E2A00 /* SpeziAccountPhoneNumbers in Frameworks */,
-				A91D1F852DE1E72F0082407B /* SpeziBluetooth in Frameworks */,
-				2FE5DC6729EDD894004B9AB4 /* SpeziContact in Frameworks */,
-				2FE5DC8429EDD934004B9AB4 /* SpeziQuestionnaire in Frameworks */,
+				97D73D6A2AD860AD00B47FA0 /* GroveFirebaseStorage in Frameworks */,
+				56A0372D2E0AACD9001E2A00 /* GroveAccountPhoneNumbers in Frameworks */,
+				A91D1F852DE1E72F0082407B /* GroveBluetooth in Frameworks */,
+				2FE5DC6729EDD894004B9AB4 /* GroveContact in Frameworks */,
+				2FE5DC8429EDD934004B9AB4 /* GroveQuestionnaireFHIR in Frameworks */,
 				95314B5C023446A49D67048B /* FHIRQuestionnaires in Frameworks */,
-				715E5924272048F1BC59087A /* SpeziQuestionnaireLegacy in Frameworks */,
+				715E5924272048F1BC59087A /* GroveQuestionnaireUI in Frameworks */,
 				2FB099B12A875DF100B20952 /* FirebaseFirestore in Frameworks */,
-				A960D6A02E63978F004C6FED /* SpeziBluetooth in Frameworks */,
-				A9D83F962B083794000D0C78 /* SpeziFirebaseAccountStorage in Frameworks */,
-				2FB099B62A875E2B00B20952 /* SpeziHealthKitFHIR in Frameworks */,
+				A960D6A02E63978F004C6FED /* GroveBluetooth in Frameworks */,
+				A9D83F962B083794000D0C78 /* GroveFirebaseAccountStorage in Frameworks */,
+				2FB099B62A875E2B00B20952 /* FHIRModelsExtensions in Frameworks */,
 				56E7083B2BB06F6F00B08F0A /* SwiftPackageList in Frameworks */,
-				65D39ABD2CE497630040BF71 /* SpeziNotifications in Frameworks */,
-				56A0372B2E0AACD9001E2A00 /* SpeziAccount in Frameworks */,
-				56E708352BB06B7100B08F0A /* SpeziLicense in Frameworks */,
-				A91D1F872DE1E72F0082407B /* SpeziBluetoothServices in Frameworks */,
-				A92F50682E63A2CB0051C0FD /* SpeziOmron in Frameworks */,
+				65D39ABD2CE497630040BF71 /* GroveNotifications in Frameworks */,
+				56A0372B2E0AACD9001E2A00 /* GroveAccount in Frameworks */,
+				56E708352BB06B7100B08F0A /* GroveLicense in Frameworks */,
+				A91D1F872DE1E72F0082407B /* GroveBluetoothServices in Frameworks */,
+				A92F50682E63A2CB0051C0FD /* GroveOmron in Frameworks */,
 				9B0723AB2C8F6AE700D901E5 /* FirebaseMessaging in Frameworks */,
-				2FE5DC7529EDD8E6004B9AB4 /* SpeziFirebaseAccount in Frameworks */,
+				2FE5DC7529EDD8E6004B9AB4 /* GroveFirebaseAccount in Frameworks */,
 				9739A0C62AD7B5730084BEA5 /* FirebaseStorage in Frameworks */,
 				56A037302E0AB395001E2A00 /* PhoneNumberKit in Frameworks */,
-				A92F50642E63A2CB0051C0FD /* SpeziDevices in Frameworks */,
+				A92F50642E63A2CB0051C0FD /* GroveDevices in Frameworks */,
 				4DBDD3482BC073EF001FB0CA /* FirebaseFunctions in Frameworks */,
-				2F49B7762980407C00BCB272 /* Spezi in Frameworks */,
-				2FE5DC8F29EDD980004B9AB4 /* SpeziViews in Frameworks */,
-				2FE5DC7929EDD8E6004B9AB4 /* SpeziFirestore in Frameworks */,
-				2FE5DC7729EDD8E6004B9AB4 /* SpeziFirebaseConfiguration in Frameworks */,
+				2F49B7762980407C00BCB272 /* Grove in Frameworks */,
+				2FE5DC8F29EDD980004B9AB4 /* GroveViews in Frameworks */,
+				2FE5DC7929EDD8E6004B9AB4 /* GroveFirestore in Frameworks */,
+				2FE5DC7729EDD8E6004B9AB4 /* GroveFirebaseConfiguration in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -143,6 +145,7 @@
 		653A2544283387FE005D4D48 = {
 			isa = PBXGroup;
 			children = (
+				F86B285B15A9424AB4CF7681 /* questionnaires.json */,
 				2FC94CD4298B0A1D009C8209 /* ENGAGEHF.xctestplan */,
 				6581C77E2EE26B4F00A9CAAF /* ENGAGEHF */,
 				6581C8312EE26B6200A9CAAF /* ENGAGEHFTests */,
@@ -191,36 +194,36 @@
 			);
 			name = ENGAGEHF;
 			packageProductDependencies = (
-				2F49B7752980407B00BCB272 /* Spezi */,
-				2FE5DC6629EDD894004B9AB4 /* SpeziContact */,
-				2FE5DC7429EDD8E6004B9AB4 /* SpeziFirebaseAccount */,
-				2FE5DC7629EDD8E6004B9AB4 /* SpeziFirebaseConfiguration */,
-				2FE5DC7829EDD8E6004B9AB4 /* SpeziFirestore */,
-				2FE5DC8329EDD934004B9AB4 /* SpeziQuestionnaire */,
+				2F49B7752980407B00BCB272 /* Grove */,
+				2FE5DC6629EDD894004B9AB4 /* GroveContact */,
+				2FE5DC7429EDD8E6004B9AB4 /* GroveFirebaseAccount */,
+				2FE5DC7629EDD8E6004B9AB4 /* GroveFirebaseConfiguration */,
+				2FE5DC7829EDD8E6004B9AB4 /* GroveFirestore */,
+				2FE5DC8329EDD934004B9AB4 /* GroveQuestionnaireFHIR */,
 				EF6B3D6EE6104F0599B6BF1A /* FHIRQuestionnaires */,
-				3CC15ECDF9C54BC7A0F9E15E /* SpeziQuestionnaireLegacy */,
-				2FE5DC8E29EDD980004B9AB4 /* SpeziViews */,
-				2FE5DC8029EDD91D004B9AB4 /* SpeziOnboarding */,
+				3CC15ECDF9C54BC7A0F9E15E /* GroveQuestionnaireUI */,
+				2FE5DC8E29EDD980004B9AB4 /* GroveViews */,
+				2FE5DC8029EDD91D004B9AB4 /* GroveOnboarding */,
 				2FB099AE2A875DF100B20952 /* FirebaseAuth */,
 				2FB099B02A875DF100B20952 /* FirebaseFirestore */,
-				2FB099B52A875E2B00B20952 /* SpeziHealthKitFHIR */,
+				2FB099B52A875E2B00B20952 /* FHIRModelsExtensions */,
 				9739A0C52AD7B5730084BEA5 /* FirebaseStorage */,
-				97D73D692AD860AD00B47FA0 /* SpeziFirebaseStorage */,
-				A9D83F952B083794000D0C78 /* SpeziFirebaseAccountStorage */,
-				56E708342BB06B7100B08F0A /* SpeziLicense */,
+				97D73D692AD860AD00B47FA0 /* GroveFirebaseStorage */,
+				A9D83F952B083794000D0C78 /* GroveFirebaseAccountStorage */,
+				56E708342BB06B7100B08F0A /* GroveLicense */,
 				56E7083A2BB06F6F00B08F0A /* SwiftPackageList */,
 				4DBDD3472BC073EF001FB0CA /* FirebaseFunctions */,
-				A9A0BF022C13121D00B8F3F3 /* SpeziNumerics */,
+				A9A0BF022C13121D00B8F3F3 /* GroveNumerics */,
 				9B0723AA2C8F6AE700D901E5 /* FirebaseMessaging */,
-				65D39ABC2CE497630040BF71 /* SpeziNotifications */,
-				56A0372A2E0AACD9001E2A00 /* SpeziAccount */,
-				56A0372C2E0AACD9001E2A00 /* SpeziAccountPhoneNumbers */,
+				65D39ABC2CE497630040BF71 /* GroveNotifications */,
+				56A0372A2E0AACD9001E2A00 /* GroveAccount */,
+				56A0372C2E0AACD9001E2A00 /* GroveAccountPhoneNumbers */,
 				56A0372F2E0AB395001E2A00 /* PhoneNumberKit */,
-				A91D1F842DE1E72F0082407B /* SpeziBluetooth */,
-				A91D1F862DE1E72F0082407B /* SpeziBluetoothServices */,
-				A92F50632E63A2CB0051C0FD /* SpeziDevices */,
-				A92F50652E63A2CB0051C0FD /* SpeziDevicesUI */,
-				A92F50672E63A2CB0051C0FD /* SpeziOmron */,
+				A91D1F842DE1E72F0082407B /* GroveBluetooth */,
+				A91D1F862DE1E72F0082407B /* GroveBluetoothServices */,
+				A92F50632E63A2CB0051C0FD /* GroveDevices */,
+				A92F50652E63A2CB0051C0FD /* GroveDevicesUI */,
+				A92F50672E63A2CB0051C0FD /* GroveOmron */,
 			);
 			productName = ENGAGEHF;
 			productReference = 653A254D283387FE005D4D48 /* ENGAGEHF.app */;
@@ -306,7 +309,7 @@
 			);
 			mainGroup = 653A2544283387FE005D4D48;
 			packageReferences = (
-				2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */,
+				2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */,
 				2FE5DC9029EDD9C3004B9AB4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				5661551B2AB8384200209B80 /* XCRemoteSwiftPackageReference "swift-package-list" */,
 				56A0372E2E0AB395001E2A00 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */,
@@ -335,6 +338,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				814C9738FFB74E7F850ADF93 /* questionnaires.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -701,24 +705,21 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */ = {
+		2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/SchmiedmayerLab/Spezi.git";
+			repositoryURL = "https://github.com/SchmiedmayerLab/Grove.git";
 			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 0.2.1;
+				kind = exactVersion;
+				version = "0.3.0-beta.18";
 			};
-			traits = (
-				ResearchKit,
-				default,
-			);
+			traits = ();
 		};
 		2FE5DC9029EDD9C3004B9AB4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 12.2.0;
+				minimumVersion = 13.2.0;
 			};
 		};
 		5661551B2AB8384200209B80 /* XCRemoteSwiftPackageReference "swift-package-list" */ = {
@@ -748,10 +749,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		2F49B7752980407B00BCB272 /* Spezi */ = {
+		2F49B7752980407B00BCB272 /* Grove */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = Spezi;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = Grove;
 		};
 		2FB099AE2A875DF100B20952 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -763,64 +764,64 @@
 			package = 2FE5DC9029EDD9C3004B9AB4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFirestore;
 		};
-		2FB099B52A875E2B00B20952 /* SpeziHealthKitFHIR */ = {
+		2FB099B52A875E2B00B20952 /* FHIRModelsExtensions */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziHealthKitFHIR;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = FHIRModelsExtensions;
 		};
-		2FE5DC6629EDD894004B9AB4 /* SpeziContact */ = {
+		2FE5DC6629EDD894004B9AB4 /* GroveContact */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziContact;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveContact;
 		};
-		2FE5DC7429EDD8E6004B9AB4 /* SpeziFirebaseAccount */ = {
+		2FE5DC7429EDD8E6004B9AB4 /* GroveFirebaseAccount */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziFirebaseAccount;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveFirebaseAccount;
 		};
-		2FE5DC7629EDD8E6004B9AB4 /* SpeziFirebaseConfiguration */ = {
+		2FE5DC7629EDD8E6004B9AB4 /* GroveFirebaseConfiguration */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziFirebaseConfiguration;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveFirebaseConfiguration;
 		};
-		2FE5DC7829EDD8E6004B9AB4 /* SpeziFirestore */ = {
+		2FE5DC7829EDD8E6004B9AB4 /* GroveFirestore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziFirestore;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveFirestore;
 		};
-		2FE5DC8029EDD91D004B9AB4 /* SpeziOnboarding */ = {
+		2FE5DC8029EDD91D004B9AB4 /* GroveOnboarding */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziOnboarding;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveOnboarding;
 		};
-		2FE5DC8329EDD934004B9AB4 /* SpeziQuestionnaire */ = {
+		2FE5DC8329EDD934004B9AB4 /* GroveQuestionnaireFHIR */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziQuestionnaire;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveQuestionnaireFHIR;
 		};
 		EF6B3D6EE6104F0599B6BF1A /* FHIRQuestionnaires */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
 			productName = FHIRQuestionnaires;
 		};
-		3CC15ECDF9C54BC7A0F9E15E /* SpeziQuestionnaireLegacy */ = {
+		3CC15ECDF9C54BC7A0F9E15E /* GroveQuestionnaireUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziQuestionnaireLegacy;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveQuestionnaireUI;
 		};
-		2FE5DC8E29EDD980004B9AB4 /* SpeziViews */ = {
+		2FE5DC8E29EDD980004B9AB4 /* GroveViews */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziViews;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveViews;
 		};
 		2FE5DC9829EDD9D9004B9AB4 /* XCTestExtensions */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
 			productName = XCTestExtensions;
 		};
 		2FE5DC9B29EDD9EF004B9AB4 /* XCTHealthKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
 			productName = XCTHealthKit;
 		};
 		4DBDD3472BC073EF001FB0CA /* FirebaseFunctions */ = {
@@ -828,25 +829,25 @@
 			package = 2FE5DC9029EDD9C3004B9AB4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFunctions;
 		};
-		56A0372A2E0AACD9001E2A00 /* SpeziAccount */ = {
+		56A0372A2E0AACD9001E2A00 /* GroveAccount */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziAccount;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveAccount;
 		};
-		56A0372C2E0AACD9001E2A00 /* SpeziAccountPhoneNumbers */ = {
+		56A0372C2E0AACD9001E2A00 /* GroveAccountPhoneNumbers */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziAccountPhoneNumbers;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveAccountPhoneNumbers;
 		};
 		56A0372F2E0AB395001E2A00 /* PhoneNumberKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 56A0372E2E0AB395001E2A00 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */;
 			productName = PhoneNumberKit;
 		};
-		56E708342BB06B7100B08F0A /* SpeziLicense */ = {
+		56E708342BB06B7100B08F0A /* GroveLicense */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziLicense;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveLicense;
 		};
 		56E7083A2BB06F6F00B08F0A /* SwiftPackageList */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -863,63 +864,63 @@
 			package = 651E81E52E754B3A007A27E5 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */;
 			productName = "plugin:SwiftLintBuildToolPlugin";
 		};
-		65D39ABC2CE497630040BF71 /* SpeziNotifications */ = {
+		65D39ABC2CE497630040BF71 /* GroveNotifications */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziNotifications;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveNotifications;
 		};
 		9739A0C52AD7B5730084BEA5 /* FirebaseStorage */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2FE5DC9029EDD9C3004B9AB4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseStorage;
 		};
-		97D73D692AD860AD00B47FA0 /* SpeziFirebaseStorage */ = {
+		97D73D692AD860AD00B47FA0 /* GroveFirebaseStorage */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziFirebaseStorage;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveFirebaseStorage;
 		};
 		9B0723AA2C8F6AE700D901E5 /* FirebaseMessaging */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2FE5DC9029EDD9C3004B9AB4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseMessaging;
 		};
-		A91D1F842DE1E72F0082407B /* SpeziBluetooth */ = {
+		A91D1F842DE1E72F0082407B /* GroveBluetooth */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = SpeziBluetooth;
+			productName = GroveBluetooth;
 		};
-		A91D1F862DE1E72F0082407B /* SpeziBluetoothServices */ = {
+		A91D1F862DE1E72F0082407B /* GroveBluetoothServices */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = SpeziBluetoothServices;
+			productName = GroveBluetoothServices;
 		};
-		A92F50632E63A2CB0051C0FD /* SpeziDevices */ = {
+		A92F50632E63A2CB0051C0FD /* GroveDevices */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziDevices;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveDevices;
 		};
-		A92F50652E63A2CB0051C0FD /* SpeziDevicesUI */ = {
+		A92F50652E63A2CB0051C0FD /* GroveDevicesUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziDevicesUI;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveDevicesUI;
 		};
-		A92F50672E63A2CB0051C0FD /* SpeziOmron */ = {
+		A92F50672E63A2CB0051C0FD /* GroveOmron */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziOmron;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveOmron;
 		};
-		A960D69F2E63978F004C6FED /* SpeziBluetooth */ = {
+		A960D69F2E63978F004C6FED /* GroveBluetooth */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziBluetooth;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveBluetooth;
 		};
-		A9A0BF022C13121D00B8F3F3 /* SpeziNumerics */ = {
+		A9A0BF022C13121D00B8F3F3 /* GroveNumerics */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziNumerics;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveNumerics;
 		};
-		A9D83F952B083794000D0C78 /* SpeziFirebaseAccountStorage */ = {
+		A9D83F952B083794000D0C78 /* GroveFirebaseAccountStorage */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Spezi" */;
-			productName = SpeziFirebaseAccountStorage;
+			package = 2F49B7742980407B00BCB272 /* XCRemoteSwiftPackageReference "Grove" */;
+			productName = GroveFirebaseAccountStorage;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

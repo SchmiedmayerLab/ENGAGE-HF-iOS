@@ -8,8 +8,8 @@
 
 import FirebaseFirestore
 import Foundation
-import SpeziContact
-import SpeziViews
+import GroveContact
+import GroveViews
 import SwiftUI
 
 

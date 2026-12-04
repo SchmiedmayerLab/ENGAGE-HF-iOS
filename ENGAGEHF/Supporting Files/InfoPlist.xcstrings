@@ -24,48 +24,33 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Application must access bluetooth to connect to data collecting devices and retrieve data from weight scale and blood pressure cuff."
+            "value" : "ENGAGE-HF uses Bluetooth to receive readings from your scale and blood pressure monitor."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La aplicación debe acceder a Bluetooth para conectarse a los dispositivos de recopilación de datos y recuperar datos de la báscula y el tensiómetro."
+            "value" : "ENGAGE-HF usa Bluetooth para recibir las mediciones de su báscula y su tensiómetro."
           }
         }
       }
     },
     "NSCameraUsageDescription" : {
       "comment" : "Privacy - Camera Usage Description",
-      "shouldTranslate" : false
-    },
-    "NSHealthShareUsageDescription" : {
-      "comment" : "Privacy - Health Share Usage Description",
-      "shouldTranslate" : false
-    },
-    "NSHealthUpdateUsageDescription" : {
-      "comment" : "Privacy - Health Update Usage Description",
-      "shouldTranslate" : false
-    },
-    "NSLocationAlwaysAndWhenInUseUsageDescription" : {
-      "comment" : "Privacy - Location Always and When In Use Usage Description",
-      "shouldTranslate" : false
-    },
-    "NSLocationWhenInUseUsageDescription" : {
-      "comment" : "Privacy - Location When In Use Usage Description",
-      "shouldTranslate" : false
-    },
-    "NSMicrophoneUsageDescription" : {
-      "comment" : "Privacy - Microphone Usage Description",
-      "shouldTranslate" : false
-    },
-    "NSMotionUsageDescription" : {
-      "comment" : "Privacy - Motion Usage Description",
-      "shouldTranslate" : false
-    },
-    "NSSpeechRecognitionUsageDescription" : {
-      "comment" : "Privacy - Speech Recognition Usage Description",
-      "shouldTranslate" : false
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENGAGE-HF uses the camera when a questionnaire asks you to attach a photo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENGAGE-HF usa la cámara cuando un cuestionario le pide adjuntar una foto."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

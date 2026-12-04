@@ -6,12 +6,12 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Spezi
-@_spi(TestingSupport) import SpeziAccount
-import SpeziBluetooth
-import SpeziDevicesUI
-import SpeziLicense
-import SpeziViews
+import Grove
+@_spi(TestingSupport) import GroveAccount
+import GroveBluetooth
+import GroveDevicesUI
+import GroveLicense
+import GroveViews
 import SwiftUI
 
 

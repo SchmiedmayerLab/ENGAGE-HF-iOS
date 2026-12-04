@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: MIT
 //
 
+import Grove
+import GroveViews
 import OSLog
-import Spezi
-import SpeziViews
 import SwiftUI
 
 
@@ -26,7 +26,7 @@ struct ENGAGEHF: App {
         WindowGroup {
             ContentView()
                 .testingSetup()
-                .spezi(appDelegate)
+                .grove(appDelegate)
         }
     }
 }

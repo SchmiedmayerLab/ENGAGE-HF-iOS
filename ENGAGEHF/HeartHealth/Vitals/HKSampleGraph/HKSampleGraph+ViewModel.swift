@@ -7,8 +7,8 @@
 //
 
 import Foundation
+import GroveViews
 import HealthKit
-import SpeziViews
 
 
 extension HKSampleGraph {

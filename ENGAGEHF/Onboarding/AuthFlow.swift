@@ -6,8 +6,8 @@
 // SPDX-License-Identifier: MIT
 //
 
-@_spi(TestingSupport) import SpeziAccount
-import SpeziViews
+@_spi(TestingSupport) import GroveAccount
+import GroveViews
 import SwiftUI
 
 struct AuthFlow: View {

@@ -127,8 +127,8 @@ final class AccountTests: XCTestCase {
         XCTAssert(app.secureTextFields["Password"].waitForExistence(timeout: 2))
         try app.secureTextFields["Password"].enter(value: "123456789")
 
-        XCTAssertTrue(app.buttons["Login"].waitForExistence(timeout: 0.5))
-        app.buttons["Login"].tap()
+        XCTAssertTrue(app.buttons["Sign In"].waitForExistence(timeout: 0.5))
+        app.buttons["Sign In"].tap()
 
         // ensure home view is in focus
         let tabBar = app.tabBars["Tab Bar"]

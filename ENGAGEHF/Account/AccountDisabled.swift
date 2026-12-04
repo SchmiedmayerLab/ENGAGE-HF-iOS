@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import SpeziAccount
+import GroveAccount
 
 
 extension AccountDetails {

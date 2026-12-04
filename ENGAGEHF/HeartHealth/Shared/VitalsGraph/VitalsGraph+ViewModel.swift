@@ -7,7 +7,7 @@
 //
 
 import Charts
-import SpeziViews
+import GroveViews
 import SwiftUI
 
 

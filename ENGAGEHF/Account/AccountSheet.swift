@@ -7,9 +7,9 @@
 //
 
 import FirebaseFunctions
-import Spezi
-@_spi(TestingSupport) import SpeziAccount
-import SpeziLicense
+import Grove
+@_spi(TestingSupport) import GroveAccount
+import GroveLicense
 import SwiftUI
 
 

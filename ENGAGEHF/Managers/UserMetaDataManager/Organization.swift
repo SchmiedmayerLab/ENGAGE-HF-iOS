@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import SpeziContact
+import GroveContact
 
 
 struct Organization: Decodable {

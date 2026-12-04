@@ -7,7 +7,7 @@
 //
 
 import CoreImage.CIFilterBuiltins
-import SpeziViews
+import GroveViews
 import SwiftUI
 
 

@@ -10,8 +10,8 @@ import FirebaseAuth
 import FirebaseCore
 import FirebaseFirestore
 import Foundation
-import Spezi
-import SpeziViews
+import Grove
+import GroveViews
 import SwiftUI
 
 
