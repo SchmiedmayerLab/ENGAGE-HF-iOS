@@ -6,6 +6,6 @@ SPDX-FileCopyrightText = "2025 Stanford University and the project authors (see 
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["fastlane/screenshots/en-US/*.jpg"]
+path = ["docs/screenshots/*.png", "fastlane/screenshots/en-US/*.jpg"]
 SPDX-FileCopyrightText = "2026 Stanford University"
 SPDX-License-Identifier = "MIT"

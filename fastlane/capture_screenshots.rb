@@ -16,8 +16,11 @@ DEVICES = {
   "pro_max" => ["iPhone 18 Pro Max", { nil => [[1320, 2868], SCREENS] }],
   "ipad" => ["iPad Pro 13-inch (M5)", { nil => [[2064, 2752], SCREENS] }],
   "duo" => ["iPhone Duo", { "outer" => [[1398, 2034], SCREENS.values_at(0, 4, 5)],
-                             "inner" => [[2853, 2007], SCREENS.values_at(1, 2, 3)] }]
+                             "inner" => [[2853, 2007], SCREENS.values_at(1, 2, 3)] }],
+  # The README shows the same scenes in a black iPhone 18 Pro frame, rendered by RocketSim.
+  "readme" => ["iPhone 18 Pro", { "framed" => [nil, SCREENS] }]
 }.freeze
+README_IMAGES = File.join(ROOT, "docs", "screenshots")
 
 def filename(model, name, display)
   [model, name, display&.capitalize].compact.join("-") + ".jpg"
@@ -44,8 +47,9 @@ def set_pose(device, display)
   abort("The Duo did not reach its #{pose} pose.")
 end
 
-# XCTest's main screen can refer to the inactive display on a Duo. The test holds each scene
-# while simctl captures the requested native framebuffer and the PNG is atomically renamed.
+# XCTest's main screen can refer to the inactive display on a Duo, and the README frame is
+# rendered from the live simulator. The test holds each scene while the image is captured and
+# the PNG is atomically renamed.
 def capture(device, display, names, directory, test)
   env = { "TEST_RUNNER_ENGAGEHF_SCREENSHOT_DIRECTORY" => directory,
           "TEST_RUNNER_ENGAGEHF_SCREENSHOT_NAMES" => names.join(",") }
@@ -61,8 +65,15 @@ def capture(device, display, names, directory, test)
         sleep 0.1
       end
       break unless File.exist?("#{base}.ready")
-      system("xcrun", "simctl", "io", device, "screenshot", "--display", display == "inner" ? "primary-1" : "primary",
-             "--type=png", "#{base}.partial", exception: true)
+      if display == "framed"
+        image, error, status = Open3.capture3("rocketsim", "screenshot", "--udid", device, "--bezel", "device",
+                                              "--frame-color", "black", "--background", "transparent", binmode: true)
+        abort("RocketSim could not frame #{name}: #{error.strip}") unless status.success?
+        File.binwrite("#{base}.partial", image)
+      else
+        system("xcrun", "simctl", "io", device, "screenshot", "--display", display == "inner" ? "primary-1" : "primary",
+               "--type=png", "#{base}.partial", exception: true)
+      end
       File.rename("#{base}.partial", "#{base}.png")
     end
   end
@@ -131,7 +142,7 @@ Dir.mktmpdir("engagehf-screenshots") do |stage|
       displays.each do |display, (size, names)|
         names &= requested
         next if names.empty?
-        set_pose(device, display) if display
+        set_pose(device, display) if %w[inner outer].include?(display)
         label = [model, display&.capitalize].compact.join(" ")
         directory = File.join(stage, label)
         Dir.mkdir(directory)
@@ -139,6 +150,12 @@ Dir.mktmpdir("engagehf-screenshots") do |stage|
         names.each do |name|
           png = File.join(directory, "#{name}.png")
           abort("Missing #{label} #{name}") unless File.file?(png)
+          if display == "framed"
+            # Sharp at twice the size the README shows, at a fraction of the full resolution's weight.
+            output("sips", "--resampleHeightWidthMax", "1200", png)
+            generated[File.join(README_IMAGES, "#{name}.png")] = png
+            next
+          end
           dimensions = File.binread(png, 24).byteslice(16, 8).unpack("NN")
           abort("#{label} #{name} is #{dimensions.join('×')}, expected #{size.join('×')}.") unless dimensions == size
           jpg = File.join(directory, "#{name}.jpg")

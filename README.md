@@ -21,11 +21,11 @@ ENGAGE-HF is the iOS app of a heart failure home-monitoring study. Participants 
 
 ## Features
 
-|![Home](<fastlane/screenshots/en-US/iPhone 18 Pro-01-Home.jpg>)|![Heart Health](<fastlane/screenshots/en-US/iPhone 18 Pro-02-Heart-Health.jpg>)|![Medications](<fastlane/screenshots/en-US/iPhone 18 Pro-03-Medications.jpg>)|
+|![Home](docs/screenshots/01-Home.png)|![Heart Health](docs/screenshots/02-Heart-Health.png)|![Medications](docs/screenshots/03-Medications.png)|
 |:--:|:--:|:--:|
 |Home|Heart Health|Medications|
 
-|![Education](<fastlane/screenshots/en-US/iPhone 18 Pro-04-Education.jpg>)|![Symptom Survey](<fastlane/screenshots/en-US/iPhone 18 Pro-05-Symptom-Survey.jpg>)|![Bluetooth measurement](<fastlane/screenshots/en-US/iPhone 18 Pro-06-Bluetooth.jpg>)|
+|![Education](docs/screenshots/04-Education.png)|![Symptom Survey](docs/screenshots/05-Symptom-Survey.png)|![Bluetooth measurement](docs/screenshots/06-Bluetooth.png)|
 |:--:|:--:|:--:|
 |Education|Symptom Survey|Bluetooth|
 
