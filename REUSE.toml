@@ -4,3 +4,8 @@ version = 1
 path = ["ENGAGEHF.xcodeproj/**", "ENGAGEHF/Resources/**", "ENGAGEHF/Supporting Files/**"]
 SPDX-FileCopyrightText = "2025 Stanford University and the project authors (see CONTRIBUTORS.md)"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["fastlane/screenshots/en-US/*.jpg"]
+SPDX-FileCopyrightText = "2026 Stanford University"
+SPDX-License-Identifier = "MIT"

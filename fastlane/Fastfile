@@ -45,41 +45,11 @@ platform :ios do
     )
   end
 
-  desc "Screenshots"
-  lane :screenshots do
-    run_tests(
-      destination: "generic/platform=iOS Simulator",
-      configuration: "Debug",
-      derived_data_path: ".derivedData",
-      xcargs: [
-        "-skipPackagePluginValidation",
-        "-skipMacroValidation"
-      ],
-      build_for_testing: true
-    )
-    
-    snapshot(
-      test_without_building: true,
-      derived_data_path: ".derivedData",
-      devices: [
-        "iPhone 17 Pro Max",
-        "iPad Pro 13-inch (M4)"
-      ],
-      languages: [
-         "en-US",
-      ],
-      scheme: APP_CONFIG[:scheme],
-      output_directory: "./fastlane/screenshots",
-      clear_previous_screenshots: true,
-      concurrent_simulators: false,
-      stop_after_first_error: true,
-      skip_open_summary: true
-    )
-    
-    # Workaround for https://github.com/fastlane/fastlane/issues/21759 and 
-    Dir.glob("./screenshots/**/iPhone 17 Pro Max-*.png").each do |file|
-      sh("sips --resampleHeightWidth 2796 1290 '#{file}'")
-    end
+  desc "Capture the App Store and README screenshots on the current simulator runtime"
+  lane :screenshots do |options|
+    root = File.expand_path("..", __dir__)
+    sh(RbConfig.ruby, File.join(root, "fastlane", "capture_screenshots.rb"),
+       File.expand_path(options[:derived_data] || ".derivedData", root), options[:device] || "all", options[:screens] || "all")
   end
 
   desc "CodeQL"
@@ -208,6 +178,8 @@ platform :ios do
         reject_if_possible: true,
         automatic_release: true,
         precheck_include_in_app_purchases: false,
+        # The committed screenshots replace the listing's images so the store shows exactly that set.
+        overwrite_screenshots: true,
       )
     else
       upload_to_testflight(
