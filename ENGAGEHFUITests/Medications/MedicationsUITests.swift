@@ -47,8 +47,12 @@ final class MedicationsUITests: XCTestCase {
         XCTAssert(app.images["Medication Label: improvementAvailable"].waitForExistence(timeout: 0.5))
         app.images["Medication Label: improvementAvailable"].tap()
         
-        XCTAssert(app.images["Sacubitril-Valsartan More Information"].waitForExistence(timeout: 0.5))
-        app.images["Sacubitril-Valsartan More Information"].tap()
+        // The list shows an info symbol; the detail pane beside the list on wide layouts shows a button.
+        let moreInformation = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Sacubitril-Valsartan More Information"))
+            .firstMatch
+        XCTAssert(moreInformation.waitForExistence(timeout: 0.5))
+        moreInformation.tap()
         
         try? await Task.sleep(for: .seconds(1))
         
@@ -87,6 +91,11 @@ final class MedicationsUITests: XCTestCase {
         XCTAssert(app.images["Medication Label: improvementAvailable"].waitForExistence(timeout: 0.5))
         app.images["Medication Label: improvementAvailable"].tap()
         
+        // Wide layouts keep the selected medication in the detail pane; the list collapses it again.
+        if app.windows.firstMatch.horizontalSizeClass == .regular {
+            XCTAssert(medicationDescription.waitForExistence(timeout: 0.5))
+            return
+        }
         XCTAssertFalse(medicationDescription.waitForExistence(timeout: 0.5))
         XCTAssertFalse(medicationDescription.isHittable)
         XCTAssertFalse(app.otherElements["Sacubitril-Valsartan Dosage Gauge"].waitForExistence(timeout: 0.5))
