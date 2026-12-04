@@ -92,7 +92,7 @@ jobs:
       - name: Resolve UI test shard matrix
         id: shards
         run: |
-          matrix="$(jq -c '{include: [.shards[] | {name, shard, tests: (.tests | join("\n"))}]}' .github/ui-test-shards.json)"
+          matrix="$(jq -c '{include: [.shards[] | {name, shard, destination: (.destination // ""), tests: (.tests | join("\n"))}]}' .github/ui-test-shards.json)"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
       - name: Save test products
         if: steps.restore-test-products.outputs.cache-hit != 'true'
@@ -131,7 +131,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 5
       matrix: ${{ fromJSON(needs.uitestbuild.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7
@@ -165,7 +165,7 @@ jobs:
         run: npm --prefix ENGAGE-HF-Firebase run prepare
       - name: Run UI test shard
         env:
-          DESTINATION: ${{ env.UI_TEST_DESTINATION }}
+          DESTINATION: ${{ matrix.destination || env.UI_TEST_DESTINATION }}
           ONLY_TESTING: ${{ matrix.tests }}
           RESULT_BUNDLE_PATH: ${{ runner.temp }}/ENGAGEHF-UITests-${{ matrix.shard }}-${{ github.run_attempt }}.xcresult
           TEST_PRODUCTS_PATH: ${{ github.workspace }}/${{ env.UI_TEST_PRODUCTS_PATH }}
