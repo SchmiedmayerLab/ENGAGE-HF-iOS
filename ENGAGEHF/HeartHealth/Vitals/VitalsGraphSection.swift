@@ -16,7 +16,8 @@ struct VitalsGraphSection: View {
     var vitalsType: VitalsType
     
     @Environment(VitalsManager.self) private var vitalsManager
-    @State private var granularity: DateGranularity = .daily
+    @Binding var granularity: DateGranularity
+    var present: ((HeartHealthChartSheet) -> Void)?
     
     
     private var dateRange: ClosedRange<Date> {
@@ -35,8 +36,12 @@ struct VitalsGraphSection: View {
     
     
     var body: some View {
-        Section(
-            content: {
+        HeartHealthChart(
+            selection: vitalsType.graphType,
+            quantityName: vitalsType.description,
+            explanation: vitalsType.localizedExplanation,
+            present: present,
+            plot: {
                 let data = graphData
                 HKSampleGraph(
                     data: data,
@@ -57,7 +62,6 @@ struct VitalsGraphSection: View {
                     Spacer()
                     ResolutionPicker(selection: $granularity)
                 }
-                    .padding(.horizontal, -16)
             }
         )
     }
@@ -65,7 +69,8 @@ struct VitalsGraphSection: View {
 
 
 #Preview {
-    VitalsGraphSection(vitalsType: .weight)
+    @Previewable @State var granularity = DateGranularity.daily
+    VitalsGraphSection(vitalsType: .weight, granularity: $granularity)
         .previewWith(standard: ENGAGEHFStandard()) {
             VitalsManager()
         }

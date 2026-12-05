@@ -6,7 +6,6 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Combine
 import FirebaseAuth
 import FirebaseFunctions
 import GroveViews
@@ -20,47 +19,53 @@ struct HealthSummaryView: View {
         case qrCode
     }
     
+    private struct SharedSummary {
+        let url: URL
+        let code: String
+        let expiresAt: Date
+
+        init(_ data: Any, now: Date = .now) throws {
+            guard let fields = data as? [String: Any],
+                  let link = fields["url"] as? String, let url = URL(string: link),
+                  let scheme = url.scheme?.lowercased(), ["https", "http"].contains(scheme), url.host != nil,
+                  let code = fields["code"] as? String, !code.isEmpty,
+                  let timestamp = fields["expiresAt"] as? String,
+                  let expiresAt = try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(timestamp),
+                  expiresAt > now, expiresAt.timeIntervalSince(now) < 600 else {
+                throw URLError(.badServerResponse)
+            }
+            self.url = url
+            self.code = code
+            self.expiresAt = expiresAt
+        }
+    }
+
     @State private var healthSummaryDocument: PDFDocument?
     @State private var viewState: ViewState = .idle
-    @State private var url: String?
-    @State private var code: String?
-    @State private var expirationTime: Date?
+    @State private var sharedSummary: SharedSummary?
     @State private var shareState: ShareState = .pdf
-    @State private var currentTime = Date()
-    
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    
-    private var timeRemaining: Int? {
-        guard let expirationTime = expirationTime else {
-            return nil
-        }
-        let remaining = Int(expirationTime.timeIntervalSince(currentTime))
-        return remaining > 0 ? remaining : 0
-    }
-    
+
     var body: some View {
-        NavigationStack {
-            VStack {
-                if shareState == .pdf {
-                    pdfView
-                } else {
-                    qrCodeView
-                }
+        VStack {
+            Picker("Health Summary Share Mode", selection: $shareState) {
+                Text("PDF").tag(ShareState.pdf)
+                Text("QR Code").tag(ShareState.qrCode)
             }
-                .toolbar {
-                    shareButton
-                    shareModeSelector
-                }
-                .viewStateAlert(state: $viewState)
-        }
-        .onReceive(timer) { time in
-            currentTime = time
-            if let timeRemaining = self.timeRemaining, timeRemaining <= 0 {
-                Task {
-                    await self.fetchLink()
-                }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
+
+            if shareState == .pdf {
+                pdfView
+            } else {
+                qrCodeView
             }
         }
+            .navigationTitle("Health Summary")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                shareButton
+            }
+            .viewStateAlert(state: $viewState)
     }
     
     
@@ -79,43 +84,39 @@ struct HealthSummaryView: View {
     
     private var qrCodeView: some View {
         ZStack {
-            if let url, let code, let timeRemaining {
-                QRCodeShareView(url: url, code: code, timeRemaining: timeRemaining)
+            if let sharedSummary {
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    QRCodeShareView(
+                        url: sharedSummary.url.absoluteString,
+                        code: sharedSummary.code,
+                        timeRemaining: max(0, Int(ceil(sharedSummary.expiresAt.timeIntervalSince(context.date))))
+                    )
+                }
             } else {
                 ProgressView("Generating QR Code")
             }
         }
         .task {
-            await fetchLink()
+            await refreshSharedSummary()
         }
+        .onDisappear { sharedSummary = nil }
     }
     
     private var shareButton: some ToolbarContent {
-        ToolbarItem(placement: .confirmationAction) {
+        ToolbarItem(placement: .primaryAction) {
             if let healthSummaryDocument, shareState == .pdf {
                 ShareLink(
                     item: healthSummaryDocument,
                     preview: SharePreview("Health Summary", image: Image(.engagehfIcon))
                 )
                 .accessibilityLabel("Share Link")
-            } else if let url, shareState == .qrCode {
+            } else if let sharedSummary, shareState == .qrCode {
                 ShareLink(
-                    // swiftlint:disable:next force_unwrapping
-                    item: URL(string: url)!,
+                    item: sharedSummary.url,
                     preview: SharePreview("Health Summary Link", image: Image(.engagehfIcon))
                 )
                 .accessibilityLabel("Share Link")
             }
-        }
-    }
-    
-    private var shareModeSelector: some ToolbarContent {
-        ToolbarItem(placement: .principal) {
-            Picker("Health Summary Share Mode", selection: $shareState) {
-                Text("PDF").tag(ShareState.pdf)
-                Text("QR Code").tag(ShareState.qrCode)
-            }
-            .pickerStyle(.segmented)
         }
     }
     
@@ -146,43 +147,33 @@ struct HealthSummaryView: View {
         }
     }
     
-    private func fetchLink() async {
+    private func refreshSharedSummary() async {
+        guard let userId = Auth.auth().currentUser?.uid else {
+            return
+        }
+        let shareHealthSummary = Functions.functions().httpsCallable("shareHealthSummary")
         do {
-            guard let userId = Auth.auth().currentUser?.uid else {
-                return
-            }
-            let shareHealthSummary = Functions.functions().httpsCallable("shareHealthSummary")
-            let result = try await shareHealthSummary.call([ "userId": userId ] )
-            
-            let dataDictionary = result.data as? [String: Any]
-            self.url = dataDictionary?["url"] as? String
-            self.code = dataDictionary?["code"] as? String
-            if let expiresAtString = dataDictionary?["expiresAt"] as? String {
-                let formatter = ISO8601DateFormatter()
-                formatter.formatOptions = [
-                    .withInternetDateTime,
-                    .withFractionalSeconds,
-                    .withTimeZone
-                ]
-                if let expiresAt = formatter.date(from: expiresAtString) {
-                    let timeInterval = expiresAt.timeIntervalSinceNow
-                    if timeInterval > 0 && timeInterval < 60 * 10 {
-                        self.expirationTime = expiresAt
-                    }
-                }
+            while !Task.isCancelled {
+                let result = try await shareHealthSummary.call(["userId": userId])
+                try Task.checkCancellation()
+                let summary = try SharedSummary(result.data)
+                sharedSummary = summary
+                try await Task.sleep(for: .seconds(summary.expiresAt.timeIntervalSinceNow))
+                try Task.checkCancellation()
+                sharedSummary = nil
             }
         } catch {
-            self.viewState = .error(
-                AnyLocalizedError(
-                    error: error,
-                    defaultErrorDescription: String(localized: "Process timed out.")
-                )
-            )
+            guard !Task.isCancelled else {
+                return
+            }
+            viewState = .error(AnyLocalizedError(error: error, defaultErrorDescription: String(localized: "Process timed out.")))
         }
     }
 }
 
 
 #Preview {
-    HealthSummaryView()
+    NavigationStack {
+        HealthSummaryView()
+    }
 }

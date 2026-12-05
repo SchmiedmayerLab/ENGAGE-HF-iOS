@@ -128,6 +128,16 @@ final class MessagesUITests: XCTestCase {
         let app = XCUIApplication()
         
         _ = app.staticTexts["Home"].waitForExistence(timeout: 5)
+        let isWide = app.windows.firstMatch.horizontalSizeClass == .regular
+        let paneTitle = app.staticTexts.matching(identifier: "Video Pane Title")
+        if isWide {
+            // Wide layouts preselect the message's video, the first one, so the test first selects another.
+            app.goTo(tab: "Education")
+            let row = app.staticTexts["Thumbnail Overlay Title: Short Description"].firstMatch
+            row.assertExists()
+            row.tap()
+            paneTitle.matching(NSPredicate(format: "label == %@", "Short Description")).firstMatch.assertExists()
+        }
         app.goTo(tab: "Home")
         
         let medicationChangeMessage = app.otherElements["Message Card - Medication Change"]
@@ -135,11 +145,16 @@ final class MessagesUITests: XCTestCase {
         XCTAssert(medicationChangeMessage.isHittable)
         
         medicationChangeMessage.tap()
-        try? await Task.sleep(for: .seconds(1))
         
         // Make sure we arrive at the video player view
-        XCTAssert(app.staticTexts["No Description"].exists)
+        app.staticTexts["No Description"].firstMatch.assertExists()
         
+        // Wide layouts show the video beside the library, so there is no navigation back to it.
+        if isWide {
+            paneTitle.matching(NSPredicate(format: "label == %@", "No Description")).firstMatch.assertExists()
+            XCTAssert(app.staticTexts["Education"].exists)
+            return
+        }
         // Make sure we navigate back to education tab from video player view
         XCTAssert(app.buttons["Education"].exists)
         app.navigationBars.buttons["Education"].tap()

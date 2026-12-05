@@ -22,6 +22,16 @@ enum KnownVitalsSeries: String {
 
 
 extension KnownVitalsSeries {
+    var displayName: String {
+        switch self {
+        case .symptomScore: GraphSelection.symptoms.fullName
+        case .bodyWeight: GraphSelection.weight.fullName
+        case .heartRate: GraphSelection.heartRate.fullName
+        case .bloodPressureSystolic: String(localized: "Systolic")
+        case .bloodPressureDiastolic: String(localized: "Diastolic")
+        }
+    }
+
     init?(matching hkId: String) {
         let match: Self? = switch hkId {
         case HKQuantityTypeIdentifier.heartRate.rawValue: .heartRate

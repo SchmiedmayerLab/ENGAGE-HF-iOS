@@ -19,6 +19,7 @@ final class HealthSummaryUITests: XCTestCase {
         app.launchArguments = [
             "--assumeOnboardingComplete",
             "--setupTestEnvironment",
+            "--setupTestMessages",
             "--setupTestUserMetaData",
             "--useFirebaseEmulator",
             "--skipRemoteNotificationRegistration"
@@ -34,27 +35,45 @@ final class HealthSummaryUITests: XCTestCase {
     func testHealthSummaryView() throws {
         let app = XCUIApplication()
         
-        _ = app.staticTexts["Home"].waitForExistence(timeout: 5)
-        
         app.goTo(tab: "Home")
         
-        app.navigationBars.buttons["Your Account"].assertExists()
-        app.navigationBars.buttons["Your Account"].tap()
+        app.buttons["Your Account"].assertExists()
+        app.buttons["Your Account"].tap()
 
         app.buttons["Health Summary"].assertExists()
         app.buttons["Health Summary"].tap()
 
+        app.staticTexts["Health Summary"].assertExists()
         app.segmentedControls.buttons["PDF"].assertExists()
         app.segmentedControls.buttons["QR Code"].assertExists()
 
         // The share link only appears once the summary has been exported, which is a round trip rather
         // than a render.
-        app.navigationBars.buttons["Share Link"].assertExists()
+        app.buttons["Share Link"].assertExists()
 
         app.segmentedControls.buttons["QR Code"].tap()
 
-        app.navigationBars.buttons["Share Link"].assertExists()
+        app.buttons["Share Link"].assertExists()
         app.staticTexts["Health Summary QR Code"].assertExists()
         app.staticTexts["One-time Code"].assertExists()
+
+        app.buttons["BackButton"].tap()
+        app.segmentedControls.buttons["QR Code"].assertDisappears()
+        app.staticTexts["Account Overview"].assertExists()
+        app.buttons["Health Summary"].assertExists()
+    }
+
+    func testClosingDashboardHealthSummary() {
+        let app = XCUIApplication()
+        let appointment = app.otherElements["Message Card - Appointment Reminder"]
+        app.scrollToElement(appointment)
+        appointment.tap()
+
+        app.staticTexts["Health Summary"].assertExists()
+        let close = app.buttons["Close"]
+        close.assertExists()
+        close.tap()
+        app.segmentedControls.buttons["PDF"].assertDisappears()
+        appointment.assertExists()
     }
 }

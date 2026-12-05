@@ -10,7 +10,7 @@ import Foundation
 
 
 /// The type of health data to be displayed as the main content of Heart Health view, after selecting .bloodPressure, .weight, or .heartRate
-enum VitalsType: CustomStringConvertible {
+enum VitalsType: CaseIterable, CustomStringConvertible {
     case weight
     case heartRate
     case bloodPressure

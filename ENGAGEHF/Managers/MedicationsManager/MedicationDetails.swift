@@ -106,7 +106,9 @@ struct MedicationDetailsWrapper: Decodable {
     
     var medicationDetails: MedicationDetails {
         var copy = displayInformation
-        copy.id = self.id
+        if let id {
+            copy.id = id
+        }
         return copy
     }
 }
@@ -114,7 +116,7 @@ struct MedicationDetailsWrapper: Decodable {
 
 /// A medication that the patient is either currently taking or which is recommended for the patient to start.
 struct MedicationDetails: Identifiable {
-    var id: String?
+    var id = UUID().uuidString
     
     let title: String
     let subtitle: String

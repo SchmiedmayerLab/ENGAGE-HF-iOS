@@ -18,7 +18,9 @@ struct MedicationRowContent: View {
         VStack(alignment: .leading) {
             MedicationDescription(
                 title: medication.title,
-                description: medication.description,
+                description: medication.description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    ? medication.type.localizedDescription
+                    : medication.description,
                 videoPath: medication.videoPath
             )
                 .padding(.vertical, 2)

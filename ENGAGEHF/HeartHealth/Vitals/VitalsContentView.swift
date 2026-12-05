@@ -12,7 +12,9 @@ import SwiftUI
 
 struct VitalsContentView: View {
     @Environment(VitalsManager.self) private var vitalsManager
-    var vitalsType: VitalsType
+    let vitalsType: VitalsType
+    @Binding var granularity: DateGranularity
+    var showsChart = true
     
     
     private var listDisplayData: [VitalListMeasurement] {
@@ -21,7 +23,9 @@ struct VitalsContentView: View {
     
     
     var body: some View {
-        VitalsGraphSection(vitalsType: vitalsType)
+        if showsChart {
+            VitalsGraphSection(vitalsType: vitalsType, granularity: $granularity)
+        }
         DescriptionSection(
             localizedExplanation: vitalsType.localizedExplanation,
             quantityName: vitalsType.description
@@ -34,11 +38,6 @@ struct VitalsContentView: View {
     }
     
     
-    init(for vitals: VitalsType) {
-        self.vitalsType = vitals
-    }
-    
-
     private func getDisplayInfo(for vital: VitalsType) -> [VitalListMeasurement] {
         let data: [HKSample] = switch vital {
         case .weight: vitalsManager.weightHistory
@@ -90,5 +89,6 @@ struct VitalsContentView: View {
 
 
 #Preview {
-    VitalsContentView(for: .weight)
+    @Previewable @State var granularity = DateGranularity.daily
+    VitalsContentView(vitalsType: .weight, granularity: $granularity)
 }

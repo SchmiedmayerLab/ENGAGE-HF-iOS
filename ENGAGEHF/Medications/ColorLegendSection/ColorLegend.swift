@@ -10,22 +10,13 @@ import SwiftUI
 
 
 struct ColorLegend: View {
-    @State var isExpanded = true
-    
     var body: some View {
-        ExpandableSection(
-            content: {
-                VStack(alignment: .leading) {
-                    ForEach(RecommendationStyle.allCases, id: \.self) {
-                        ColorKeyEntryView(color: $0.color, interpretation: $0.localizedInterpretation)
-                    }
-                }
-            },
-            header: {
-                Text("Legend")
-                    .padding(.horizontal, -16)
-            }
-        )
+        ExpandableSection {
+            LegendEntries()
+        } header: {
+            Text("Legend")
+                .padding(.horizontal, -16)
+        }
     }
 }
 

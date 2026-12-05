@@ -41,11 +41,13 @@ struct VideoListSection: View {
     }
     
     
+    let sectionId: String?
     let title: String
     let subtitle: String
     let videos: [Video]
     
     @Environment(NavigationManager.self) private var navigationManager
+    @Environment(\.showsVideoSelection) private var isSelectable
     @State private var isExpanded = true
     
     
@@ -57,10 +59,21 @@ struct VideoListSection: View {
                 if isExpanded {
                     LazyVStack(spacing: 12) {
                         ForEach(videos.sorted(by: { $0.orderIndex < $1.orderIndex })) { video in
+                            let selection = NavigationManager.VideoSelection(sectionId: sectionId, video: video)
+                            let isSelected = navigationManager.educationPath.last == selection
                             EducationalVideoCard(video: video)
+                                // Selection matches the medication list: a tinted rounded fill around the card, without an outline.
+                                .padding(isSelectable ? 6 : 0)
+                                .background(
+                                    isSelectable && isSelected ? AnyShapeStyle(.tint.opacity(0.15)) : AnyShapeStyle(.clear),
+                                    in: .rect(cornerRadius: 14)
+                                )
+                                .padding(.horizontal, isSelectable ? -6 : 0)
                                 .asButton {
-                                    navigationManager.pushEducation(video)
+                                    navigationManager.educationPath = [selection]
+                                    navigationManager.educationSelectionIsAutomatic = false
                                 }
+                                .accessibilityAddTraits(isSelected ? .isSelected : [])
                         }
                     }
                 }
@@ -76,6 +89,7 @@ struct VideoListSection: View {
     ScrollView {
         LazyVStack(spacing: 12) {
             VideoListSection(
+                sectionId: nil,
                 title: "ENGAGE-HF Application",
                 subtitle: "Helpful videos on the ENGAGE-HF mobile application.",
                 videos: [Video(title: "Welcome Video", youtubeId: "y2ziZVWossE", orderIndex: 1)]
@@ -91,6 +105,7 @@ struct VideoListSection: View {
     ScrollView {
         LazyVStack(spacing: 12) {
             VideoListSection(
+                sectionId: nil,
                 title: "ENGAGE-HF Application",
                 subtitle: "Helpful videos on the ENGAGE-HF mobile application.",
                 videos: [Video(title: "Welcome Video", youtubeId: "1", orderIndex: 1)]

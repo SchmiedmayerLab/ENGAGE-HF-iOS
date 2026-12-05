@@ -30,6 +30,29 @@ final class HeartHealthUITests: XCTestCase {
         try await Task.sleep(for: .seconds(0.5))
     }
     
+    func testOverviewOnWideLayouts() throws {
+        let app = XCUIApplication()
+        try XCTSkipUnless(app.windows.firstMatch.horizontalSizeClass == .regular, "The overview appears on wide layouts.")
+
+        app.goTo(tab: "Heart Health")
+        XCTAssertFalse(app.buttons["Weight"].exists, "The overview shows every chart instead of a picker.")
+        let charts = [
+            ("View symptom history", "Symptom Score"),
+            ("View heart rate history", "Heart Rate"),
+            ("View weight history", "Body Weight"),
+            ("View blood pressure history", "Blood Pressure")
+        ]
+        for (action, title) in charts {
+            let history = app.buttons[action]
+            app.scrollToElement(history)
+            XCTAssert(history.isHittable, action)
+            history.tap()
+            XCTAssert(app.navigationBars[title].waitForExistence(timeout: 2), title)
+            app.buttons["Close"].firstMatch.tap()
+            XCTAssert(history.waitForExistence(timeout: 2), title)
+        }
+    }
+
     func testSymptomScores() throws {
         let app = XCUIApplication()
         

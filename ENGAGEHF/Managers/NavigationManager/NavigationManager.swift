@@ -18,16 +18,25 @@ import SwiftUI
 /// Wraps an environment accessible and observable stack for use in navigating between views
 @Observable
 final class NavigationManager: Manager, @unchecked Sendable {
+    struct VideoSelection: Hashable {
+        // periphery:ignore - Read through the synthesized Hashable conformance, so the same video in two sections is selected separately.
+        let sectionId: String?
+        let video: Video
+    }
+
     @ObservationIgnored @Dependency(AccountNotifications.self) private var accountNotifications: AccountNotifications?
     @ObservationIgnored @Dependency(VideoManager.self) private var videoManager: VideoManager?
 
     @Application(\.logger) @ObservationIgnored private var logger
     
-    var educationPath = NavigationPath()
+    var educationPath: [VideoSelection] = []
+    /// Whether the app chose the selected video for a wide layout; such a selection is not carried into the compact layout.
+    var educationSelectionIsAutomatic = false
     var medicationsPath = NavigationPath()
     var heartHealthPath = NavigationPath()
     var homePath = NavigationPath()
     
+    var requestedVitalHistory: GraphSelection?
     var heartHealthVitalSelection: GraphSelection = .symptoms
     var selectedTab: HomeView.Tabs = .home
     var questionnaireId: String?
@@ -64,11 +73,13 @@ final class NavigationManager: Manager, @unchecked Sendable {
     func refreshContent() {
         logger.debug("Reinitializing navigation path.")
 
-        educationPath = NavigationPath()
+        educationPath.removeAll()
+        educationSelectionIsAutomatic = false
         medicationsPath = NavigationPath()
         heartHealthPath = NavigationPath()
         homePath = NavigationPath()
 
+        requestedVitalHistory = nil
         heartHealthVitalSelection = .symptoms
         questionnaireId = nil
         showHealthSummary = false
@@ -92,7 +103,9 @@ final class NavigationManager: Manager, @unchecked Sendable {
                 return false
             }
         
-            await self.playVideo(matchingVideo)
+            educationPath = [VideoSelection(sectionId: sectionId, video: matchingVideo)]
+            educationSelectionIsAutomatic = false
+            switchHomeTab(to: .education)
             
         case .showMedications:
             self.switchHomeTab(to: .medications)
@@ -109,16 +122,12 @@ final class NavigationManager: Manager, @unchecked Sendable {
         return true
     }
     
-    func playVideo(_ video: Video) async {
-        self.switchHomeTab(to: .education)
-        try? await Task.sleep(for: .seconds(0.1))
-        self.pushEducation(video)
+    func showVital(_ vital: GraphSelection) {
+        heartHealthVitalSelection = vital
+        requestedVitalHistory = vital
+        selectedTab = .heart
     }
-    
-    func pushEducation(_ video: Video) {
-        self.educationPath.append(video)
-    }
-    
+
     func switchHomeTab(to newTab: HomeView.Tabs) {
         self.selectedTab = newTab
     }

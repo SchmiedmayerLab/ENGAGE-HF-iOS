@@ -13,21 +13,8 @@ struct MedicationRecommendationSymbol: View {
     let type: MedicationRecommendationType
     
     
-    private var labelSystemName: String {
-        switch type {
-        case .targetDoseReached: "checkmark.circle.fill"
-        case .personalTargetDoseReached: "checkmark.circle.fill"
-        case .improvementAvailable: "arrow.up.circle.fill"
-        case .moreLabObservationsRequired: "circle.fill"
-        case .morePatientObservationsRequired: "circle.fill"
-        case .noActionRequired: "circle.fill"
-        case .notStarted: "circle.fill"
-        }
-    }
-    
-    
     var body: some View {
-        Image(systemName: labelSystemName)
+        Image(systemName: type.style.symbol)
             .resizable()
             .frame(width: 35, height: 35)
             .foregroundStyle(type.style.color)
