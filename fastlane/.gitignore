@@ -8,4 +8,10 @@
 
 test_output
 report.xml
-screenshots
+screenshots/*
+!screenshots/en-US/
+screenshots/en-US/*
+!screenshots/en-US/iPhone 18 Pro-*.jpg
+!screenshots/en-US/iPhone 18 Pro Max-*.jpg
+!screenshots/en-US/iPhone Duo-*.jpg
+!screenshots/en-US/iPad Pro 13-inch (M5)-*.jpg

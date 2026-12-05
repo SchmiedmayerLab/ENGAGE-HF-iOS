@@ -29,7 +29,7 @@ Build and test
 [bundle exec] fastlane ios screenshots
 ```
 
-Screenshots
+Capture the App Store and README screenshots on the current simulator runtime
 
 ### ios codeql
 

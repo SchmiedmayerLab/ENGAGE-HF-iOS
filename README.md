@@ -21,11 +21,11 @@ ENGAGE-HF is the iOS app of a heart failure home-monitoring study. Participants 
 
 ## Features
 
-|![home-screen-less-crowded](https://github.com/user-attachments/assets/2735c038-8abd-4f2d-91fa-fad9dcc5bba0)|![heart-health-weight-graph-overview](https://github.com/user-attachments/assets/f8ec1f2d-8895-4b4b-9161-cd75ed87966f)|![medications-expanded](https://github.com/user-attachments/assets/b627b757-2522-498d-8b67-fdb4fa7b7dd8)|
+|![Home](docs/screenshots/01-Home.png)|![Heart Health](docs/screenshots/02-Heart-Health.png)|![Medications](docs/screenshots/03-Medications.png)|
 |:--:|:--:|:--:|
 |Home|Heart Health|Medications|
 
-|![education-expanded](https://github.com/user-attachments/assets/72def7c7-4f6f-4dfe-bde1-a92f194f5598)|![symptom-survey](https://github.com/user-attachments/assets/42b457a3-7943-4ffd-a5cb-afff16e58df1)|![bluetooth-measurement](https://github.com/user-attachments/assets/50b5f1d9-383d-44b6-9350-7bd135259890)|
+|![Education](docs/screenshots/04-Education.png)|![Symptom Survey](docs/screenshots/05-Symptom-Survey.png)|![Bluetooth measurement](docs/screenshots/06-Bluetooth.png)|
 |:--:|:--:|:--:|
 |Education|Symptom Survey|Bluetooth|
 
