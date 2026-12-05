@@ -43,12 +43,13 @@ final class EducationViewUITests: XCTestCase {
         app.goTo(tab: "Education")
         let window = app.windows.firstMatch
         let portraitSize = window.frame.size
-        let title = "No Description"
+        // Not the first video, which wide layouts select automatically.
+        let title = "Short Description"
         // Wide layouts show the video beside the library and name it in the pane; compact layouts push it with a navigation title.
         let paneTitle = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "Video Pane Title", title)).firstMatch
         let navigationTitle = app.navigationBars[title].firstMatch
         func showsDetail() -> Bool {
-            navigationTitle.waitForExistence(timeout: 5) || paneTitle.waitForExistence(timeout: 1)
+            paneTitle.waitForExistence(timeout: 1) || navigationTitle.waitForExistence(timeout: 5)
         }
         let row = app.staticTexts["Thumbnail Overlay Title: \(title)"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10))

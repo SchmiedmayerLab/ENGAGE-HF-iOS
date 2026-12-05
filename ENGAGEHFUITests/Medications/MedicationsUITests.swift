@@ -91,7 +91,7 @@ final class MedicationsUITests: XCTestCase {
         XCTAssert(app.images["Medication Label: improvementAvailable"].waitForExistence(timeout: 0.5))
         app.images["Medication Label: improvementAvailable"].tap()
         
-        // Wide layouts keep the selected medication in the detail pane; the list collapses it again.
+        // Wide layouts keep the selected medication in the detail pane; compact layouts collapse it again.
         if app.windows.firstMatch.horizontalSizeClass == .regular {
             XCTAssert(medicationDescription.waitForExistence(timeout: 0.5))
             return

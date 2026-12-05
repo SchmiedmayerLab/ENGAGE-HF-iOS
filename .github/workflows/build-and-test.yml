@@ -83,7 +83,7 @@ jobs:
           test -f "$UI_TEST_PRODUCTS_PATH/Info.plist"
           test -d "$UI_TEST_PRODUCTS_PATH/Binaries"
           plutil -lint "$UI_TEST_PRODUCTS_PATH/Info.plist"
-      - name: Verify every UI test belongs to exactly one shard
+      - name: Verify the UI test shards cover every test once on the default device
         run: |
           .github/scripts/validate-ui-test-shards.sh \
             .github/ui-test-shards.json \
@@ -131,7 +131,6 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      max-parallel: 5
       matrix: ${{ fromJSON(needs.uitestbuild.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7
