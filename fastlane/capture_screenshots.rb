@@ -152,9 +152,12 @@ Dir.mktmpdir("engagehf-screenshots") do |stage|
           png = File.join(directory, "#{name}.png")
           abort("Missing #{label} #{name}") unless File.file?(png)
           if display == "framed"
-            # The frame adds a border around the 1206 by 2622 screen, so a smaller image has no frame.
+            # The frame adds a border around the 1206 by 2622 screen, so an image that is not larger in both
+            # dimensions has no frame.
             framed = File.binread(png, 24).byteslice(16, 8).unpack("NN")
-            abort("RocketSim returned #{name} without its frame.") unless framed[0] > 1206 && framed[1] > 2622
+            unless framed[0] > 1206 && framed[1] > 2622
+              abort("RocketSim returned #{name} at #{framed.join('×')}, without its frame.")
+            end
             # Sharp at twice the size the README shows, at a fraction of the full resolution's weight.
             output("sips", "--resampleHeightWidthMax", "1200", png)
             generated[File.join(README_IMAGES, "#{name}.png")] = png

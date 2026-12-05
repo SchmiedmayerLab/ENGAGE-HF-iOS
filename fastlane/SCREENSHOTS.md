@@ -33,7 +33,7 @@ for collections in [
 PY
 ```
 
-Install the matching iOS Simulator runtime for the selected Xcode and the RocketSim CLI for Duo hinge control and the README device frame. Run the lane from the repository root.
+Install the matching iOS Simulator runtime for the selected Xcode and the RocketSim CLI, which controls the Duo hinge and renders the README device frame. Run the lane from the repository root.
 
 ```sh
 fastlane ios screenshots
