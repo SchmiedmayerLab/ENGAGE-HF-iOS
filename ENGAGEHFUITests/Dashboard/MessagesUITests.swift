@@ -145,10 +145,9 @@ final class MessagesUITests: XCTestCase {
         XCTAssert(medicationChangeMessage.isHittable)
         
         medicationChangeMessage.tap()
-        try? await Task.sleep(for: .seconds(1))
         
         // Make sure we arrive at the video player view
-        XCTAssert(app.staticTexts["No Description"].exists)
+        app.staticTexts["No Description"].firstMatch.assertExists()
         
         // Wide layouts show the video beside the library, so there is no navigation back to it.
         if isWide {
