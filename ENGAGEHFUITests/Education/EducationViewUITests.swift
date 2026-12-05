@@ -49,7 +49,8 @@ final class EducationViewUITests: XCTestCase {
         let paneTitle = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "Video Pane Title", title)).firstMatch
         let navigationTitle = app.navigationBars[title].firstMatch
         func showsDetail() -> Bool {
-            paneTitle.waitForExistence(timeout: 1) || navigationTitle.waitForExistence(timeout: 5)
+            let shown = NSPredicate { _, _ in paneTitle.exists || navigationTitle.exists }
+            return XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: shown, object: nil)], timeout: 6) == .completed
         }
         let row = app.staticTexts["Thumbnail Overlay Title: \(title)"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10))

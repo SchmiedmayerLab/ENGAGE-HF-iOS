@@ -16,8 +16,11 @@ extension XCUIApplication {
             // The floating tab bar on iPad exposes each tab twice, and only one of the two can be tapped.
             let tabs = buttons.matching(NSPredicate(format: "label == %@", tabName))
             tabs.firstMatch.assertExists("No button found for tab \(tabName)")
-            let hittable = NSPredicate { _, _ in tabs.allElementsBoundByIndex.contains(where: \.isHittable) }
-            _ = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: hittable, object: nil)], timeout: 5)
+            if !tabs.allElementsBoundByIndex.contains(where: \.isHittable) {
+                let hittable = NSPredicate { _, _ in tabs.allElementsBoundByIndex.contains(where: \.isHittable) }
+                let result = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: hittable, object: nil)], timeout: 5)
+                XCTAssertEqual(result, .completed, "No tappable button for tab \(tabName)")
+            }
             let tab = tabs.allElementsBoundByIndex.first(where: \.isHittable) ?? tabs.firstMatch
             tab.tap()
             swipeDown()

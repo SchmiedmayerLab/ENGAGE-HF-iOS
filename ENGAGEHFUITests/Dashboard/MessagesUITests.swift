@@ -132,8 +132,10 @@ final class MessagesUITests: XCTestCase {
         if isWide {
             // Wide layouts preselect the message's video, the first one, so the test first selects another.
             app.goTo(tab: "Education")
-            app.staticTexts["Thumbnail Overlay Title: Short Description"].firstMatch.tap()
-            XCTAssert(paneTitle.matching(NSPredicate(format: "label == %@", "Short Description")).firstMatch.waitForExistence(timeout: 2))
+            let row = app.staticTexts["Thumbnail Overlay Title: Short Description"].firstMatch
+            row.assertExists()
+            row.tap()
+            paneTitle.matching(NSPredicate(format: "label == %@", "Short Description")).firstMatch.assertExists()
         }
         app.goTo(tab: "Home")
         
@@ -149,7 +151,7 @@ final class MessagesUITests: XCTestCase {
         
         // Wide layouts show the video beside the library, so there is no navigation back to it.
         if isWide {
-            XCTAssert(paneTitle.matching(NSPredicate(format: "label == %@", "No Description")).firstMatch.exists)
+            paneTitle.matching(NSPredicate(format: "label == %@", "No Description")).firstMatch.assertExists()
             XCTAssert(app.staticTexts["Education"].exists)
             return
         }
