@@ -55,7 +55,7 @@ final class MessagesUITests: XCTestCase {
         
         // Verify processing state appears on related message
         let vitalsMessage = app.otherElements["Message Card - Vitals"]
-        // The processing states appear once the app has stored the data, which can take seconds on a busy emulator.
+        // The processing states appear once the app starts saving the data, which can take seconds on a busy emulator.
         XCTAssert(vitalsMessage.waitForExistence(timeout: .uiTestTimeout))
         XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: .uiTestTimeout))
         
@@ -83,7 +83,7 @@ final class MessagesUITests: XCTestCase {
         XCTAssertTrue(next.isEnabled)
         next.tap()
 
-        // Verify processing states are cleared
+        // Verify the processing states are still shown
         XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: .uiTestTimeout))
         XCTAssert(questionnaireMessage.staticTexts["Processing questionnaire..."].waitForExistence(timeout: .uiTestTimeout))
     }
@@ -145,10 +145,9 @@ final class MessagesUITests: XCTestCase {
         XCTAssert(medicationChangeMessage.isHittable)
         
         medicationChangeMessage.tap()
-        try? await Task.sleep(for: .seconds(1))
         
         // Make sure we arrive at the video player view
-        XCTAssert(app.staticTexts["No Description"].exists)
+        app.staticTexts["No Description"].firstMatch.assertExists()
         
         // Wide layouts show the video beside the library, so there is no navigation back to it.
         if isWide {
