@@ -8,23 +8,23 @@
 
 import AccessorySetupKit
 @preconcurrency import FirebaseFirestore
+import Grove
+import GroveAccount
+import GroveAccountPhoneNumbers
+import GroveBluetooth
+import GroveBluetoothServices
+import GroveDevices
+import GroveFirebaseAccount
+import GroveFirebaseAccountStorage
+import GroveFirebaseStorage
+import GroveFirestore
+import GroveOmron
+import GroveViews
 import PhoneNumberKit
-import Spezi
-import SpeziAccount
-import SpeziAccountPhoneNumbers
-import SpeziBluetooth
-import SpeziBluetoothServices
-import SpeziDevices
-import SpeziFirebaseAccount
-import SpeziFirebaseAccountStorage
-import SpeziFirebaseStorage
-import SpeziFirestore
-import SpeziOmron
-import SpeziViews
 import SwiftUI
 
 
-class ENGAGEHFDelegate: SpeziAppDelegate {
+class ENGAGEHFDelegate: GroveAppDelegate {
     override var configuration: Configuration {
         // swiftlint:disable:next closure_body_length
         Configuration(standard: ENGAGEHFStandard()) {

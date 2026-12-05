@@ -7,8 +7,8 @@
 //
 
 import Charts
-import Spezi
-import SpeziViews
+import Grove
+import GroveViews
 import SwiftUI
 
 

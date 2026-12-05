@@ -9,10 +9,10 @@
 import FirebaseFirestore
 import FirebaseFunctions
 import Foundation
+import Grove
+import GroveAccount
+import GroveFirebaseAccount
 import OSLog
-import Spezi
-import SpeziAccount
-import SpeziFirebaseAccount
 
 
 /// Message manager
@@ -85,15 +85,6 @@ final class MessageManager: Manager, @unchecked Sendable {
             case (.showHeartHealth, .healthMeasurement):
                 return true
             case let (.completeQuestionnaire(questionnaireId), .questionnaire(id)):
-
-#if DEBUG
-                if ProcessInfo.processInfo.isPreviewSimulator || FeatureFlags.setupTestMessages {
-                    if questionnaireId == "0" {
-                        return true
-                    }
-                }
-#endif
-                
                 return questionnaireId == id
                 
             default:
@@ -266,7 +257,7 @@ extension MessageManager {
             Message(
                 title: "Symptom Questionnaire",
                 description: "Please complete the symptom questionnaire.",
-                action: .completeQuestionnaire(questionnaireId: "0"),
+                action: .completeQuestionnaire(questionnaireId: StudyQuestionnaire.symptomSurveyID),
                 isDismissible: false,
                 dueDate: Date(),
                 completionDate: nil
@@ -276,6 +267,14 @@ extension MessageManager {
                 title: "Unknown",
                 description: nil,
                 action: .unknown,
+                isDismissible: false,
+                dueDate: nil,
+                completionDate: nil
+            ),
+            Message(
+                title: "Appointment Reminder",
+                description: nil,
+                action: .showHealthSummary,
                 isDismissible: false,
                 dueDate: nil,
                 completionDate: nil

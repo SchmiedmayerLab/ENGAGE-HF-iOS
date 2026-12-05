@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  UI_TEST_DESTINATION: 'platform=iOS Simulator,name=iPhone 17 Pro'
+  UI_TEST_DESTINATION: 'platform=iOS Simulator,name=iPhone 18 Pro'
   UI_TEST_PRODUCTS_PATH: .ci-cache/ENGAGEHF-UITests.xctestproducts
   FIREBASE_EXPORT_PATH: .ci-cache/firebase-export
 
@@ -31,6 +31,7 @@ jobs:
     with:
       runsonlabels: '["macOS", "self-hosted"]'
       scheme: ENGAGEHF
+      checkout_submodules: true
       testplan: ENGAGEHF Unit Tests
       resultBundle: ENGAGEHF-UnitTests.xcresult
       artifactname: ENGAGEHF-UnitTests.xcresult
@@ -169,6 +170,7 @@ jobs:
           RESULT_BUNDLE_PATH: ${{ runner.temp }}/ENGAGEHF-UITests-${{ matrix.shard }}-${{ github.run_attempt }}.xcresult
           TEST_PRODUCTS_PATH: ${{ github.workspace }}/${{ env.UI_TEST_PRODUCTS_PATH }}
         run: |
+          printf '%s\n' 'WEB_FRONTEND_BASE_URL=http://127.0.0.1:5000' >> ENGAGE-HF-Firebase/functions/.secret.local
           firebase emulators:exec \
             -c ./ENGAGE-HF-Firebase/firebase.json \
             --import="$FIREBASE_EXPORT_PATH" \

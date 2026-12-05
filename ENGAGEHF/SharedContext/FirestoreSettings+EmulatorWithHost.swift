@@ -7,7 +7,7 @@
 //
 
 import FirebaseFirestore
-import SpeziFirestore
+import GroveFirestore
 
 
 extension FirestoreSettings {

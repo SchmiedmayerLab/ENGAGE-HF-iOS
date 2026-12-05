@@ -38,5 +38,6 @@ jobs:
       actions: read
       contents: read
     with:
+      runsonlabels: '["macOS", "self-hosted"]'
       codeql: true
       fastlanelane: codeql

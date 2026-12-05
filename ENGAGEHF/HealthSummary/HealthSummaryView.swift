@@ -9,8 +9,8 @@
 import Combine
 import FirebaseAuth
 import FirebaseFunctions
+import GroveViews
 import PDFKit
-import SpeziViews
 import SwiftUI
 
 

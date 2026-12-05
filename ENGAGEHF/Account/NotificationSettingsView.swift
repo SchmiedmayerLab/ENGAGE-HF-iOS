@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Spezi
-import SpeziAccount
-import SpeziViews
+import Grove
+import GroveAccount
+import GroveViews
 import SwiftUI
 
 

@@ -10,12 +10,12 @@ import Combine
 import FirebaseFunctions
 import FirebaseMessaging
 import Foundation
+import Grove
+import GroveAccount
+import GroveFoundation
+import GroveNotifications
+import GroveViews
 import OSLog
-import Spezi
-import SpeziAccount
-import SpeziFoundation
-import SpeziNotifications
-import SpeziViews
 import SwiftUI
 import UserNotifications
 
@@ -80,8 +80,6 @@ final class NotificationManager: Manager, NotificationHandler, NotificationToken
                                 )
                             )
                         }
-                    } else if event.accountDetails == nil {
-                        _ = try? await self.unregisterDeviceToken()
                     }
                 }
             }
@@ -100,8 +98,6 @@ final class NotificationManager: Manager, NotificationHandler, NotificationToken
             do {
                 if await account?.details != nil {
                     _ = try await self.requestNotificationPermissions()
-                } else {
-                    _ = try await self.unregisterDeviceToken()
                 }
             } catch {
                 self.state = .error(
@@ -123,7 +119,7 @@ final class NotificationManager: Manager, NotificationHandler, NotificationToken
             self.notificationsAuthorized = false
         case .notDetermined:
             do {
-                self.notificationsAuthorized = try await self.requestNotificationPermissions()
+                _ = try await self.requestNotificationPermissions()
             } catch _ as TimeoutError {
                 self.state = .error(NotificationTokenTimeoutError())
             } catch {
@@ -134,6 +130,9 @@ final class NotificationManager: Manager, NotificationHandler, NotificationToken
                     )
                 )
             }
+            // Authorization can be granted even when registering the device token is skipped or fails.
+            let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+            self.notificationsAuthorized = [.authorized, .provisional, .ephemeral].contains(status)
         case .authorized, .provisional, .ephemeral:
             self.notificationsAuthorized = true
         default:
@@ -168,7 +167,7 @@ final class NotificationManager: Manager, NotificationHandler, NotificationToken
     func requestNotificationPermissions() async throws -> Bool {
         logger.debug("Requesting notification permissions.")
         
-        guard let deviceToken = try await self.getDeviceToken(askPermissionIfNeeded: true) else {
+        guard let deviceToken = try await self.getDeviceToken() else {
             return false
         }
         
@@ -199,14 +198,16 @@ final class NotificationManager: Manager, NotificationHandler, NotificationToken
     }
     
     
-    private func unregisterDeviceToken() async throws {
-        self.logger.debug("Unregistering device for remote notifications.")
-        
-        guard let deviceToken = try await self.getDeviceToken(askPermissionIfNeeded: false) else {
+    func unregisterDeviceToken() async throws {
+#if DEBUG
+        guard !FeatureFlags.skipRemoteNotificationRegistration else {
             return
         }
-        
-        let fcmToken = try await convertTokenToFCM(apns: deviceToken)
+#endif
+        guard let fcmToken = Messaging.messaging().fcmToken else {
+            return
+        }
+        self.logger.debug("Unregistering device for remote notifications.")
         let unregisterDevice = Functions.functions().httpsCallable("unregisterDevice")
         _ = try await unregisterDevice.call(NotificationRegistrationSchema(fcmToken).codingRepresentation)
         
@@ -214,20 +215,13 @@ final class NotificationManager: Manager, NotificationHandler, NotificationToken
     }
     
     
-    private func getDeviceToken(askPermissionIfNeeded: Bool = true) async throws -> Data? {
+    private func getDeviceToken() async throws -> Data? {
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         
         switch settings.authorizationStatus {
         case .notDetermined:
-            if askPermissionIfNeeded {
-                let granted = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
-                
-                guard granted else {
-                    return nil
-                }
-                
-                break
-            } else {
+            let granted = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
+            guard granted else {
                 return nil
             }
         case .authorized, .ephemeral, .provisional:

@@ -8,12 +8,12 @@
 
 import FirebaseFirestore
 import Foundation
+import Grove
+import GroveAccount
+import GroveFirebaseAccount
+import GroveFirestore
 import HealthKit
 import OSLog
-import Spezi
-import SpeziAccount
-import SpeziFirebaseAccount
-import SpeziFirestore
 
 
 /// Vitals History Manager

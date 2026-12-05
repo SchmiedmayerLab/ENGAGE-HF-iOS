@@ -9,25 +9,25 @@
 import FirebaseFirestore
 import FirebaseFunctions
 import FirebaseStorage
+import Grove
+import GroveAccount
+import GroveAccountPhoneNumbers
+import GroveDevices
+import GroveFirebaseAccount
+import GroveFirestore
+import GroveQuestionnaire
 import HealthKit
 import struct ModelsR4.QuestionnaireResponse
 import OSLog
 import PDFKit
 import PhoneNumberKit
-import Spezi
-import SpeziAccount
-import SpeziAccountPhoneNumbers
-import SpeziDevices
-import SpeziFirebaseAccount
-import SpeziFirestore
-import SpeziHealthKitFHIR
-import SpeziQuestionnaire
 import SwiftUI
 
 
-actor ENGAGEHFStandard: Standard, EnvironmentAccessible, PhoneVerificationConstraint, Sendable {
+actor ENGAGEHFStandard: AccountNotifyConstraint, EnvironmentAccessible, PhoneVerificationConstraint, Sendable {
     @Dependency(Account.self) private var account: Account?
     @Dependency(MessageManager.self) private var messageManager: MessageManager
+    @Dependency(NotificationManager.self) private var notificationManager: NotificationManager
     
     @Application(\.logger) private var logger
     
@@ -42,6 +42,16 @@ actor ENGAGEHFStandard: Standard, EnvironmentAccessible, PhoneVerificationConstr
     }
 
     
+    func handleAccountEvent(_ event: AccountNotifications.Event) async {
+        switch event {
+        case .willLogOut, .willDelete:
+            try? await notificationManager.unregisterDeviceToken()
+        case .didAssociate, .detailsChanged, .didDisassociate:
+            break
+        }
+    }
+
+
     func addMeasurement(samples: [HKSample]) async throws {
         guard !samples.isEmpty else {
             return
@@ -63,7 +73,7 @@ actor ENGAGEHFStandard: Standard, EnvironmentAccessible, PhoneVerificationConstr
                     }
 
                     let document = collection.document(sample.uuid.uuidString)
-                    try batch.setData(from: sample.resource(), forDocument: document)
+                    try batch.setData(from: FirestoreVitalObservation.make(from: sample), forDocument: document)
                 } catch {
                     // either document retrieval or encoding failed, this should not stop other samples from getting saved
                     logger.debug("Failed to store sample in firebase, discarding: \(sample)")
@@ -87,32 +97,23 @@ actor ENGAGEHFStandard: Standard, EnvironmentAccessible, PhoneVerificationConstr
     }
     
     
-    nonisolated(nonsending) func add(response: ModelsR4.QuestionnaireResponse) async throws {
-        var questionnaireId = response.identifier?.value?.value?.string ?? UUID().uuidString
-
-        // Use ID "0" in test mode to match test message
+    nonisolated(nonsending) func add(response: ModelsR4.QuestionnaireResponse, for questionnaireId: String) async throws {
 #if DEBUG
         if ProcessInfo.processInfo.isPreviewSimulator || FeatureFlags.setupTestMessages {
-            questionnaireId = "0"
-        }
-#endif
-        
-        await messageManager.markAsProcessing(
-            type: .questionnaire(id: questionnaireId)
-        )
-        
-#if DEBUG
-        if ProcessInfo.processInfo.isPreviewSimulator || FeatureFlags.setupTestMessages {
-            try? await Task.sleep(for: .seconds(2)) // Simulate delay
+            await messageManager.markAsProcessing(type: .questionnaire(id: questionnaireId))
+            try await Task.sleep(for: .seconds(2))
             return
         }
 #endif
-        
+
+        let responseId = response.identifier?.value?.value?.string ?? response.id?.value?.string ?? UUID().uuidString
         let accountId = try await accountId
         do {
+            let data = try Firestore.Encoder().encode(response)
             try await Firestore.questionnaireResponseCollectionReference(for: accountId)
-                .document(questionnaireId)
-                .setData(from: response)
+                .document(responseId)
+                .setData(data)
+            await messageManager.markAsProcessing(type: .questionnaire(id: questionnaireId))
         } catch {
             throw FirestoreError(error)
         }
