@@ -127,6 +127,14 @@ final class MessagesUITests: XCTestCase {
         let app = XCUIApplication()
         
         _ = app.staticTexts["Home"].waitForExistence(timeout: 5)
+        let isWide = app.windows.firstMatch.horizontalSizeClass == .regular
+        let paneTitle = app.staticTexts.matching(identifier: "Video Pane Title")
+        if isWide {
+            // Wide layouts preselect the message's video, the first one, so the test first selects another.
+            app.goTo(tab: "Education")
+            app.staticTexts["Thumbnail Overlay Title: Short Description"].firstMatch.tap()
+            XCTAssert(paneTitle.matching(NSPredicate(format: "label == %@", "Short Description")).firstMatch.waitForExistence(timeout: 2))
+        }
         app.goTo(tab: "Home")
         
         let medicationChangeMessage = app.otherElements["Message Card - Medication Change"]
@@ -140,8 +148,8 @@ final class MessagesUITests: XCTestCase {
         XCTAssert(app.staticTexts["No Description"].exists)
         
         // Wide layouts show the video beside the library, so there is no navigation back to it.
-        if app.windows.firstMatch.horizontalSizeClass == .regular {
-            XCTAssert(app.staticTexts.matching(identifier: "Video Pane Title").firstMatch.exists)
+        if isWide {
+            XCTAssert(paneTitle.matching(NSPredicate(format: "label == %@", "No Description")).firstMatch.exists)
             XCTAssert(app.staticTexts["Education"].exists)
             return
         }
