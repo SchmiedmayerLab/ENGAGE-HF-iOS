@@ -55,8 +55,9 @@ final class MessagesUITests: XCTestCase {
         
         // Verify processing state appears on related message
         let vitalsMessage = app.otherElements["Message Card - Vitals"]
-        XCTAssert(vitalsMessage.waitForExistence(timeout: 1))
-        XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: 1))
+        // The processing states appear once the app has stored the data, which can take seconds on a busy emulator.
+        XCTAssert(vitalsMessage.waitForExistence(timeout: .uiTestTimeout))
+        XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: .uiTestTimeout))
         
         // Start questionnaire
         let questionnaireMessage = app.otherElements["Message Card - Symptom Questionnaire"]
@@ -83,8 +84,8 @@ final class MessagesUITests: XCTestCase {
         next.tap()
 
         // Verify processing states are cleared
-        XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: 1))
-        XCTAssert(questionnaireMessage.staticTexts["Processing questionnaire..."].waitForExistence(timeout: 5))
+        XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: .uiTestTimeout))
+        XCTAssert(questionnaireMessage.staticTexts["Processing questionnaire..."].waitForExistence(timeout: .uiTestTimeout))
     }
     
     func testDismissMessages() async throws {
