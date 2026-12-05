@@ -95,7 +95,8 @@ Dir.chdir(ROOT)
 store = File.join(ROOT, "fastlane/screenshots/en-US")
 if keys.sort == DEVICES.keys.sort && requested.sort == SCREENS.sort && Dir.exist?(store)
   expected = DEVICES.values.flat_map do |model, displays|
-    displays.flat_map { |display, (_, names)| names.map { |name| filename(model, name, display) } }
+    displays.reject { |display, _| display == "framed" }
+            .flat_map { |display, (_, names)| names.map { |name| filename(model, name, display) } }
   end
   unexpected = Dir.children(store).grep(/\.(?:png|jpe?g)\z/i) - expected
   abort("Review the additional images in #{store}: #{unexpected.sort.join(', ')}") unless unexpected.empty?
@@ -151,6 +152,9 @@ Dir.mktmpdir("engagehf-screenshots") do |stage|
           png = File.join(directory, "#{name}.png")
           abort("Missing #{label} #{name}") unless File.file?(png)
           if display == "framed"
+            # The frame adds a border around the 1206 by 2622 screen, so a smaller image has no frame.
+            framed = File.binread(png, 24).byteslice(16, 8).unpack("NN")
+            abort("RocketSim returned #{name} without its frame.") unless framed[0] > 1206 && framed[1] > 2622
             # Sharp at twice the size the README shows, at a fraction of the full resolution's weight.
             output("sips", "--resampleHeightWidthMax", "1200", png)
             generated[File.join(README_IMAGES, "#{name}.png")] = png
