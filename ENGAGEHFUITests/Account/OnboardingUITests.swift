@@ -43,9 +43,7 @@ final class OnboardingUITests: XCTestCase {
     func testOnboardingFlow() throws {
         let app = XCUIApplication()
         
-        _ = app.staticTexts["Home"].waitForExistence(timeout: 5)
-        
-        let email = "leland@stanford.edu"
+        let email = "onboarding-\(UUID().uuidString.prefix(8).lowercased())@example.org"
         let password = "12345678"
         
         try app.navigateOnboardingFlow(email: email, password: password)
@@ -72,7 +70,8 @@ extension XCUIApplication {
         try navigateAccount(email: email, password: password)
         
         // Invitation Code
-        try navigateInvitationCode(code: "PATIENT1")
+        let invitationCode = ProcessInfo.processInfo.environment["ENGAGEHF_TEST_INVITATION_CODE"] ?? "PATIENT1"
+        try navigateInvitationCode(code: invitationCode)
         
         if !skipOnRepeat {
             // Notifications
@@ -103,46 +102,50 @@ extension XCUIApplication {
             buttons["Logout"].tap()
         }
         
-        XCTAssert(buttons["Signup"].waitForExistence(timeout: 2) && buttons["Signup"].isHittable)
-        buttons["Signup"].tap()
+        XCTAssert(buttons["Create Account"].waitForExistence(timeout: 2) && buttons["Create Account"].isHittable)
+        buttons["Create Account"].tap()
         
         try createAccount(email: email, password: password)
     }
     
     private func createAccount(email: String, password: String) throws {
-        XCTAssert(staticTexts["Create a new Account"].waitForExistence(timeout: 5))
+        XCTAssert(staticTexts["Create a New Account"].waitForExistence(timeout: 5))
         
-        // Add email
-        XCTAssert(collectionViews.textFields["E-Mail Address"].exists)
-        collectionViews.textFields["E-Mail Address"].tap()
-        collectionViews.textFields["E-Mail Address"].typeText(email)
-        
-        // Add password
-        XCTAssert(collectionViews.secureTextFields["Password"].exists)
-        collectionViews.secureTextFields["Password"].tap()
-        collectionViews.secureTextFields["Password"].typeText(password)
-        
-        // Sign up
-        XCTAssert(collectionViews.buttons["Signup"].waitForExistence(timeout: 2)
-                  && collectionViews.buttons["Signup"].isEnabled)
-        collectionViews.buttons["Signup"].tap()
-        
-        sleep(3)
-        
-        let passwordSaveNotNowButton =
-            scrollViews.otherElements.buttons["Not Now"]
-        if passwordSaveNotNowButton.waitForExistence(timeout: 2) {
-            passwordSaveNotNowButton.tap()
-        }
-    }
-    
-    private func navigateInvitationCode(code: String) throws {
-        staticTexts["Invitation Code"].assertExists()
+        let form = otherElements["Sign-Up Form"]
+        let emailField = form.textFields["E-Mail Address"]
+        emailField.tap()
+        emailField.typeText(email)
 
-        textFields["Invitation Code"].assertExists()
-        textFields["Invitation Code"].tap()
-        textFields["Invitation Code"].typeText(code)
-        
+        let passwordField = form.secureTextFields["Password"]
+        passwordField.tap()
+        passwordField.typeText(password)
+
+        // Sign up
+        XCTAssert(buttons["Sign Up"].waitForExistence(timeout: 2)
+                  && buttons["Sign Up"].isEnabled)
+        buttons["Sign Up"].tap()
+    }
+
+    private func navigateInvitationCode(code: String) throws {
+        let field = textFields["Invitation Code"]
+        field.assertExists()
+        let savePassword = sheets["Save Password?"].buttons["Not Now"]
+        let deadline = ContinuousClock.now + .seconds(15)
+        repeat {
+            if savePassword.exists, savePassword.isHittable {
+                savePassword.tap()
+            } else if field.isHittable {
+                field.tap()
+                if keyboards.firstMatch.waitForExistence(timeout: 1), !savePassword.exists || !savePassword.isHittable {
+                    break
+                }
+            } else {
+                _ = savePassword.waitForExistence(timeout: 0.5)
+            }
+        } while ContinuousClock.now < deadline
+        XCTAssertTrue(keyboards.firstMatch.exists && field.isHittable, "The invitation field should accept keyboard input.")
+        field.typeText(code)
+
         XCTAssert(buttons["Redeem Invitation Code"].waitForExistence(timeout: 2)
                   && buttons["Redeem Invitation Code"].isEnabled)
         buttons["Redeem Invitation Code"].tap()
@@ -189,11 +192,18 @@ extension XCUIApplication {
         navigationBars.buttons["Your Account"].tap()
         
         XCTAssertTrue(navigationBars.buttons["Edit"].waitForExistence(timeout: 2))
+        let logout = buttons["Logout"]
+        for _ in 0..<4 {
+            if logout.exists, logout.isHittable {
+                break
+            }
+            swipeUp()
+        }
+        XCTAssertTrue(logout.exists && logout.isHittable)
         navigationBars.buttons["Edit"].tap()
 
         XCTAssertTrue(navigationBars.buttons["Cancel"].waitForExistence(timeout: 2.0))
 
         XCTAssertFalse(buttons["Delete Account"].exists)
-        XCTAssertTrue(buttons["Logout"].exists)
     }
 }

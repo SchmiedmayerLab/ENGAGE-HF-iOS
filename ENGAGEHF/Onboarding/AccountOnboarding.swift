@@ -7,10 +7,9 @@
 //
 
 import FirebaseFunctions
-import Spezi
-@_spi(TestingSupport) import SpeziAccount
-import SpeziOnboarding
-import SpeziViews
+import Grove
+@_spi(TestingSupport) import GroveAccount
+import GroveViews
 import SwiftUI
 
 
@@ -28,7 +27,7 @@ struct AccountOnboarding: View {
         } header: {
             AccountSetupHeader()
         } continue: {
-            OnboardingActionsView(
+            PageActions(
                 "ACCOUNT_NEXT",
                 action: {
                     if account.details?.invitationCode != nil {

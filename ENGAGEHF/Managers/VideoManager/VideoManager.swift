@@ -8,9 +8,9 @@
 
 import FirebaseFirestore
 import Foundation
+import Grove
+import GroveAccount
 import OSLog
-import Spezi
-import SpeziAccount
 
 
 @Observable

@@ -9,11 +9,11 @@
 import Firebase
 import FirebaseAuth
 import FirebaseFunctions
+import Grove
+import GroveAccount
+import GroveFirebaseAccount
+import GroveFirestore
 import os
-import Spezi
-import SpeziAccount
-import SpeziFirebaseAccount
-import SpeziFirestore
 
 
 final class InvitationCodeModule: Module, EnvironmentAccessible, @unchecked Sendable {

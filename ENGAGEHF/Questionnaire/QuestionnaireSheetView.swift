@@ -8,61 +8,44 @@
 
 import FHIRQuestionnaires
 import FirebaseFirestore
-import Spezi
-import SpeziQuestionnaire
-import SpeziQuestionnaireLegacy
-import SpeziViews
+import Grove
+import GroveQuestionnaireUI
+import GroveViews
+import struct ModelsR4.Questionnaire
 import SwiftUI
 
 
 struct QuestionnaireSheetView: View {
-    // MARK: - Type Properties
-    
     // MARK: - Properties
     @Environment(ENGAGEHFStandard.self) private var standard
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+    @Environment(\.calendar) private var calendar
+    @Environment(\.timeZone) private var timeZone
     
-    @State private var questionnaire: Questionnaire?
+    @State private var instrument: StudyQuestionnaire?
     @State private var viewState: ViewState = .idle
-    @State private var isProcessingResult: Bool = false
     
     private let questionnaireId: String
     
     // MARK: - View
     var body: some View {
         ZStack {
-            if let questionnaire {
-                QuestionnaireView(questionnaire: questionnaire) { result in
-                    guard !isProcessingResult else {
-                        return
-                    }
-                    isProcessingResult = true
-                    guard case let .completed(questionnaireResponse) = result else {
-                        // user cancelled
-                        isProcessingResult = false
+            if let instrument {
+                QuestionnaireSheet(instrument.questionnaire, progress: .bar) { result in
+                    guard case .completed(let responses) = result else {
                         dismiss()
                         return
                     }
-                    
 #if DEBUG
                     if ProcessInfo.processInfo.isPreviewSimulator {
-                        isProcessingResult = false
                         dismiss()
                         return
                     }
 #endif
-                    
-                    Task {
-                        do {
-                            try await standard.add(response: questionnaireResponse)
-                            try? await Task.sleep(for: .seconds(1))
-                            isProcessingResult = false
-                            dismiss()
-                        } catch {
-                            isProcessingResult = false
-                            viewState = .error(AnyLocalizedError(error: error))
-                        }
-                    }
+                    let response = try instrument.response(from: responses, locale: locale, calendar: calendar, timeZone: timeZone)
+                    try await standard.add(response: response, for: questionnaireId)
+                    dismiss()
                 }
             } else {
                 ProgressView("Questionnaire Loading")
@@ -73,13 +56,14 @@ struct QuestionnaireSheetView: View {
                 do {
 #if DEBUG
                     if ProcessInfo.processInfo.isPreviewSimulator || FeatureFlags.setupTestMessages {
-                        questionnaire = .formExample
+                        instrument = try StudyQuestionnaire(.formExample, timeZone: timeZone)
                         return
                     }
 #endif
-                    questionnaire = try await Firestore.questionnairesCollectionReference
+                    let source = try await Firestore.questionnairesCollectionReference
                         .document(questionnaireId)
-                        .getDocument(as: Questionnaire.self)
+                        .getDocument(as: ModelsR4.Questionnaire.self)
+                    instrument = try StudyQuestionnaire(source, timeZone: timeZone)
                 } catch {
                     viewState = .error(AnyLocalizedError(error: error, defaultErrorDescription: String(localized: "Unable to load questionnaire.")))
                 }

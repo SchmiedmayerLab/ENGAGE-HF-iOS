@@ -6,11 +6,10 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Spezi
-import SpeziAccount
-import SpeziOnboarding
-import SpeziValidation
-import SpeziViews
+import Grove
+import GroveAccount
+import GroveValidation
+import GroveViews
 import SwiftUI
 
 
@@ -57,7 +56,7 @@ struct InvitationCodeView: View {
     }
     
     @ViewBuilder private var actionsView: some View {
-        OnboardingActionsView(
+        PageActions(
             primaryTitle: "Redeem Invitation Code",
             primaryAction: {
                 guard validation.validateSubviews() else {

@@ -21,7 +21,8 @@
         "ENGAGEHFUITests/MessagesUITests",
         "ENGAGEHFUITests/AddMeasurementUITests",
         "ENGAGEHFUITests/RecentVitalsUITests",
-        "ENGAGEHFUITests/HomeViewUITests"
+        "ENGAGEHFUITests/HomeViewUITests",
+        "ENGAGEHFUITests/SymptomSurveyUITests"
       ]
     },
     {

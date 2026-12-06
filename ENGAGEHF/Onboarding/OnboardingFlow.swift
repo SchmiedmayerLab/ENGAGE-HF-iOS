@@ -6,10 +6,10 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Spezi
-@_spi(TestingSupport) import SpeziAccount
-import SpeziFirebaseAccount
-import SpeziViews
+import Grove
+@_spi(TestingSupport) import GroveAccount
+import GroveFirebaseAccount
+import GroveViews
 import SwiftUI
 
 /// Displays an multi-step onboarding flow for the ENGAGEHF.

@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Spezi
-import SpeziOnboarding
-import SpeziViews
+import Grove
+import GroveOnboarding
+import GroveViews
 import SwiftUI
 import UserNotifications
 
@@ -19,12 +19,14 @@ struct NotificationPermissions: View {
     
     var body: some View {
         OnboardingView(
+            header: {
+                PageHeader(
+                    title: "NOTIFICATION_PERMISSIONS_TITLE",
+                    subtitle: "NOTIFICATION_PERMISSIONS_SUBTITLE"
+                )
+            },
             content: {
                 VStack {
-                    OnboardingTitleView(
-                        title: "NOTIFICATION_PERMISSIONS_TITLE",
-                        subtitle: "NOTIFICATION_PERMISSIONS_SUBTITLE"
-                    )
                     Spacer()
                     Image(systemName: "bell.square.fill")
                         .font(.system(size: 150))
@@ -37,7 +39,7 @@ struct NotificationPermissions: View {
                 }
             },
             footer: {
-                OnboardingActionsView(
+                PageActions(
                     primaryTitle: "NOTIFICATION_PERMISSIONS_BUTTON",
                     primaryAction: {
                         // Notification Authorization is not available in the preview simulator.

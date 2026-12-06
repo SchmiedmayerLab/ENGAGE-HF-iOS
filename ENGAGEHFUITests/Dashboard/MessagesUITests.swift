@@ -55,8 +55,9 @@ final class MessagesUITests: XCTestCase {
         
         // Verify processing state appears on related message
         let vitalsMessage = app.otherElements["Message Card - Vitals"]
-        XCTAssert(vitalsMessage.waitForExistence(timeout: 1))
-        XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: 1))
+        // The processing states appear once the app starts saving the data, which can take seconds on a busy emulator.
+        XCTAssert(vitalsMessage.waitForExistence(timeout: .uiTestTimeout))
+        XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: .uiTestTimeout))
         
         // Start questionnaire
         let questionnaireMessage = app.otherElements["Message Card - Symptom Questionnaire"]
@@ -64,27 +65,27 @@ final class MessagesUITests: XCTestCase {
         XCTAssert(questionnaireMessage.isHittable)
         
         questionnaireMessage.tap()
-        try? await Task.sleep(for: .seconds(1))
-        
-        // First submit to get to the form
-        let submitButton = app.buttons["ORKContinueButton.Next"]
-        XCTAssert(submitButton.waitForExistence(timeout: 0.5), "Initial submit button not found")
-        submitButton.tap()
-        
-        // Fill out form using StaticText
-        app.staticTexts["Yes"].tap()
-        app.staticTexts["Vanilla"].tap()
-        app.staticTexts["Sprinkles"].tap()
-        
-        // Final submit
-        let finalSubmitButton = app.buttons["ORKContinueButton.Next"]
-        XCTAssert(finalSubmitButton.waitForExistence(timeout: 0.5), "Final submit button not found")
-        finalSubmitButton.tap()
-        try? await Task.sleep(for: .seconds(1))
+        let next = app.buttons["PrimaryAction"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        next.tap()
 
-        // Verify processing states are cleared
-        XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: 1))
-        XCTAssert(questionnaireMessage.staticTexts["Processing questionnaire..."].waitForExistence(timeout: 1))
+        app.buttons["Choice:true"].tap()
+        let vanilla = app.buttons["Choice:urn:uuid:108f3ec2-1c17-4c1e-8ab6-34f049eb7aa9|vanilla"]
+        if !vanilla.isHittable {
+            app.swipeUp()
+        }
+        vanilla.tap()
+        let sprinkles = app.buttons["Choice:urn:uuid:07823547-9166-4913-96e3-b9115faee5e2|sprinkles"]
+        if !sprinkles.isHittable {
+            app.swipeUp()
+        }
+        sprinkles.tap()
+        XCTAssertTrue(next.isEnabled)
+        next.tap()
+
+        // Verify the processing states are still shown
+        XCTAssert(vitalsMessage.staticTexts["Processing 2 measurements..."].waitForExistence(timeout: .uiTestTimeout))
+        XCTAssert(questionnaireMessage.staticTexts["Processing questionnaire..."].waitForExistence(timeout: .uiTestTimeout))
     }
     
     func testDismissMessages() async throws {
@@ -158,7 +159,7 @@ final class MessagesUITests: XCTestCase {
         questionnaireMessage.tap()
         try? await Task.sleep(for: .seconds(1))
         
-        XCTAssert(app.buttons["Cancel"].waitForExistence(timeout: 1))
+        XCTAssert(app.buttons["Close"].waitForExistence(timeout: 1))
         XCTAssert(app.staticTexts["Form Example"].waitForExistence(timeout: 1))
     }
     
