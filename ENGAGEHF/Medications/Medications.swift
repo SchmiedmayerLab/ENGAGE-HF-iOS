@@ -41,7 +41,9 @@ struct Medications: View {
                     .navigationTitle("Medications")
                     .toolbar {
                         accountToolbar
+#if DEBUG
                         testMedicationsToolbar
+#endif
                     }
                     .background(Color(.systemGroupedBackground))
                 }
@@ -101,7 +103,9 @@ struct Medications: View {
                     .navigationTitle("Medications")
                     .toolbar {
                         accountToolbar
+#if DEBUG
                         testMedicationsToolbar
+#endif
                     }
                     .onAppear {
                         // A selection exists only after the wide layout, so the list scrolls to the participant's choice once.
@@ -115,8 +119,8 @@ struct Medications: View {
         }
     }
 
-    @ToolbarContentBuilder private var testMedicationsToolbar: some ToolbarContent {
 #if DEBUG
+    @ToolbarContentBuilder private var testMedicationsToolbar: some ToolbarContent {
         if FeatureFlags.setupTestMedications {
             ToolbarItem(placement: .secondaryAction) {
                 Button(action: { medicationsManager.injectTestMedications() }) {
@@ -124,8 +128,8 @@ struct Medications: View {
                 }
             }
         }
-#endif
     }
+#endif
 
     private func preselectFirstMedication() {
         selectedID = firstMedicationID
