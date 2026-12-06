@@ -5,69 +5,56 @@
 //
 // SPDX-License-Identifier: MIT
 //
-// Based on:
-// https://stackoverflow.com/questions/59485532/swiftui-how-know-number-of-lines-in-text/75827200#75827200
-//
 
 import SwiftUI
 
 
 struct ExpandableText: View {
-    private enum TruncatedState {
-        case isTruncated
-        case notTruncated
-        case unknown
-    }
-    
-    
     let text: String
     let lineLimit: Int
+    var onShowMore: (() -> Void)?
     
     @ScaledMetric private var spacing: CGFloat = 4
     @State private var isExpanded = false
-    @State private var isTruncated: TruncatedState = .unknown
+    @State private var isTruncated = false
     
     
     var body: some View {
         VStack(alignment: .leading, spacing: spacing) {
             Text(text)
                 .lineLimit(isExpanded ? nil : lineLimit)
-                .background(calculateTruncation(text: text))
+                .background { truncationMeasurement }
                 
-            if isTruncated == .isTruncated {
-                ShowMoreButton(isExpanded: $isExpanded)
+            if isTruncated {
+                if let onShowMore {
+                    Button("Show more", action: onShowMore)
+                } else {
+                    ShowMoreButton(isExpanded: $isExpanded)
+                }
             }
         }
             .multilineTextAlignment(.leading)
-            // Re-calculate isTruncated for the new text
-            .onChange(of: text) { isTruncated = .unknown }
             .onDisappear { isExpanded = false }
     }
     
     
-    private func calculateTruncation(text: String) -> some View {
-        // Select the view that fits in the background of the line-limited text.
-        ViewThatFits(in: .vertical) {
-            Text(text)
-                .hidden()
-                .onAppear {
-                    // If the whole text fits, then isTruncated is set to false and no button is shown.
-                    guard isTruncated == .unknown else {
-                        return
-                    }
-                    isTruncated = .notTruncated
+    private var truncationMeasurement: some View {
+        Text(text)
+            .lineLimit(lineLimit)
+            .fixedSize(horizontal: false, vertical: true)
+            .background {
+                GeometryReader { collapsed in
+                    let collapsedHeight = collapsed.size.height
+                    Text(text)
+                        .lineLimit(nil)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .onGeometryChange(for: Bool.self) { full in
+                            full.size.height > collapsedHeight
+                        } action: { isTruncated = $0 }
                 }
-            Color(.clear)
-                .hidden()
-                .onAppear {
-                    // If the whole text does not fit, Color.clear is selected,
-                    // isTruncated is set to true and button is shown.
-                    guard isTruncated == .unknown else {
-                        return
-                    }
-                    isTruncated = .isTruncated
-                }
-        }
+            }
+            .hidden()
+            .accessibilityHidden(true)
     }
 }
 

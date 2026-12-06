@@ -11,14 +11,49 @@ import GroveViews
 import SwiftUI
 
 
+private struct PushedTitle: ViewModifier {
+    let title: String
+    let isPushed: Bool
+
+    func body(content: Content) -> some View {
+        if isPushed {
+            content
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
+        } else {
+            content
+        }
+    }
+}
+
+
 struct VideoView: View {
-    private let video: Video
+    let playback: VideoPlayback
+    /// Shows the title above the video when the view is a pane beside the library instead of a pushed screen.
+    var showsTitle = false
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    private var video: Video { playback.selection.video }
     
     
     var body: some View {
-        VStack(spacing: 20) {
-            VideoPlayer(youtubeId: video.youtubeId)
+        VStack(alignment: .leading, spacing: 20) {
+            if showsTitle {
+                Text(video.title)
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("Video Pane Title")
+            }
+            VideoPlayer(playback: playback)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
+                // With enough height the player takes the full width first and the description scrolls below it;
+                // on short screens, such as an iPhone in landscape, both share the height so the description stays visible.
+                .frame(maxWidth: .infinity)
+                .layoutPriority(verticalSizeClass == .compact ? 0 : 1)
+#if DEBUG
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier(playback.accessibilityID)
+#endif
             if let description = video.description, !description.isEmpty {
                 ScrollableText(description) {
                     RoundedRectangle(cornerRadius: 8)
@@ -28,16 +63,10 @@ struct VideoView: View {
             }
             Spacer()
         }
-            .padding(.horizontal)
+            .systemHorizontalMargins()
             .padding(.top)
             .background(Color(.systemGroupedBackground))
-            .navigationTitle(video.title)
-            .navigationBarTitleDisplayMode(.inline)
-    }
-    
-    
-    init(_ video: Video) {
-        self.video = video
+            .modifier(PushedTitle(title: video.title, isPushed: !showsTitle))
     }
 }
 
@@ -45,9 +74,6 @@ struct VideoView: View {
 #if DEBUG
 #Preview("Small Text") {
     struct VideoViewPreviewWrapper: View {
-        @Environment(NavigationManager.self) private var navigationManager
-        
-        
         private let previewVideo = Video(
             title: "How to Install the App and Connet Omron Device",
             youtubeId: "y2ziZVWossE",
@@ -64,15 +90,12 @@ struct VideoView: View {
         
         
         var body: some View {
-            @Bindable var navigationManager = navigationManager
-            
-            NavigationStack(path: $navigationManager.educationPath) {
-                Button(action: { navigationManager.pushEducation(previewVideo) }) {
+            NavigationStack {
+                NavigationLink {
+                    VideoView(playback: VideoPlayback(selection: .init(sectionId: nil, video: previewVideo)))
+                } label: {
                     Text(verbatim: "Tap Here")
                 }
-                    .navigationDestination(for: Video.self) { video in
-                        VideoView(video)
-                    }
             }
         }
     }
@@ -85,9 +108,6 @@ struct VideoView: View {
 
 #Preview("Massive Text") {
     struct VideoViewPreviewWrapper: View {
-        @Environment(NavigationManager.self) private var navigationManager
-        
-        
         private let previewVideo = Video(
             title: "How to Install the App and Connet Omron Device",
             youtubeId: "y2ziZVWossE",
@@ -108,15 +128,12 @@ struct VideoView: View {
         
         
         var body: some View {
-            @Bindable var navigationManager = navigationManager
-            
-            NavigationStack(path: $navigationManager.educationPath) {
-                Button(action: { navigationManager.pushEducation(previewVideo) }) {
+            NavigationStack {
+                NavigationLink {
+                    VideoView(playback: VideoPlayback(selection: .init(sectionId: nil, video: previewVideo)))
+                } label: {
                     Text(verbatim: "Tap Here")
                 }
-                    .navigationDestination(for: Video.self) { video in
-                        VideoView(video)
-                    }
             }
         }
     }

@@ -14,6 +14,7 @@ import SwiftUI
 
 struct SymptomsGraphSection: View {
     @Binding var symptomsType: SymptomsType
+    var present: ((HeartHealthChartSheet) -> Void)?
     
     @Environment(VitalsManager.self) private var vitalsManager
     private let resolution: DateGranularity = .weekly
@@ -47,7 +48,7 @@ struct SymptomsGraphSection: View {
             valueRange: symptomsType == .dizziness ? 0...5 : 0...100,
             granularity: .day,
             localizedUnitString: symptomsType == .dizziness ? "" : "%",
-            selectionFormatter: { selected in
+            selectionFormatter: { [symptomsType] selected in
                 switch symptomsType {
                 case .overall, .physical, .social, .quality, .specific:
                     let matchingSeriesValue = selected.first(where: {
@@ -69,8 +70,12 @@ struct SymptomsGraphSection: View {
     
     
     var body: some View {
-        Section(
-            content: {
+        HeartHealthChart(
+            selection: .symptoms,
+            quantityName: symptomsType.fullName,
+            explanation: symptomsType.localizedExplanation,
+            present: present,
+            plot: {
                 VitalsGraph(data: graphData, options: options)
                     .environment(\.customChartYAxis, symptomsType == .dizziness ? .dizzinessYAxisModifier : .percentageYAxisModifier )
 #if DEBUG
@@ -80,9 +85,23 @@ struct SymptomsGraphSection: View {
 #endif
             },
             header: {
-                SymptomsPicker(symptomsType: $symptomsType)
-                    .padding(.vertical, 5)
-                    .padding(.leading, -16)
+                if present != nil {
+                    // The overview card has no surrounding picker for context, so it names the chart like the vital cards.
+                    HStack {
+                        Text("Symptom Score")
+                            .font(.title3.bold())
+                        Spacer()
+                        Picker("Symptom Score Type", selection: $symptomsType) {
+                            ForEach(SymptomsType.allCases) { type in
+                                Text(type.description)
+                            }
+                        }
+                        .padding(.horizontal, -12)
+                    }
+                } else {
+                    SymptomsPicker(symptomsType: $symptomsType)
+                        .padding(.vertical, 5)
+                }
             }
         )
     }

@@ -233,6 +233,17 @@
         }
       }
     },
+    "Add Measurement" : {
+      "comment" : "Toolbar action for adding a vital sign from Heart Health.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir medición"
+          }
+        }
+      }
+    },
     "Add Measurement: %@" : {
       "comment" : "Accessability label for the TriggerNewMeasurementButton.",
       "localizations" : {
@@ -251,6 +262,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todos los datos"
+          }
+        }
+      }
+    },
+    "An answer does not match the questionnaire's options." : {
+      "comment" : "Questionnaire submission error",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una respuesta no coincide con las opciones del cuestionario."
           }
         }
       }
@@ -621,6 +643,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ícono de ENGAGE-HF"
+          }
+        }
+      }
+    },
+    "Enter a whole number for “%@”." : {
+      "comment" : "Questionnaire submission error",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrese un número entero para «%@»."
           }
         }
       }
@@ -1293,6 +1326,16 @@
         }
       }
     },
+    "More Information" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más información"
+          }
+        }
+      }
+    },
     "More information is needed to make a recommendation." : {
       "comment" : "Action required color legend entry.",
       "localizations" : {
@@ -1322,6 +1365,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se requieren más observaciones del paciente"
+          }
+        }
+      }
+    },
+    "No symptom survey due" : {
+      "comment" : "Disabled Heart Health menu action when no symptom survey is scheduled.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay encuestas de síntomas pendientes"
           }
         }
       }
@@ -1911,6 +1965,28 @@
         }
       }
     },
+    "Select a Medication" : {
+      "comment" : "Prompt beside the medication list until a recommendation is selected.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccione un medicamento"
+          }
+        }
+      }
+    },
+    "Select a Video" : {
+      "comment" : "Prompt shown beside the list of education videos until a video is selected.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccione un video"
+          }
+        }
+      }
+    },
     "Self-Managed" : {
       "localizations" : {
         "es" : {
@@ -2063,6 +2139,16 @@
         }
       }
     },
+    "Symptom Score Type" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de puntuación de síntomas"
+          }
+        }
+      }
+    },
     "symptomDizziness" : {
       "comment" : "A text used in the HeartHealth view.",
       "localizations" : {
@@ -2127,6 +2213,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta puntuación representa su nivel de satisfacción con sus síntomas cardíacos. Las puntuaciones más altas significan que está más satisfecho en general, mientras que las puntuaciones más bajas significan que está menos satisfecho con su rendimiento."
+          }
+        }
+      }
+    },
+    "Symptom Survey" : {
+      "comment" : "Opens the participant’s scheduled symptom questionnaire.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuesta de síntomas"
           }
         }
       }
@@ -2237,6 +2334,16 @@
         }
       }
     },
+    "Target Dose:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosis objetivo:"
+          }
+        }
+      }
+    },
     "Thank you for participating in the\nENGAGE-HF study!" : {
       "comment" : "The title that is displayed in the StudyConcluded view.",
       "localizations" : {
@@ -2244,6 +2351,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¡Gracias por participar en el estudio ENGAGE-HF!"
+          }
+        }
+      }
+    },
+    "The answer for “%@” cannot be submitted." : {
+      "comment" : "Questionnaire submission error",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede enviar la respuesta a «%@»."
+          }
+        }
+      }
+    },
+    "The date for “%@” is not valid." : {
+      "comment" : "Questionnaire submission error",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fecha de «%@» no es válida."
           }
         }
       }
@@ -2271,6 +2400,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El código de invitación no es válido o ya se ha utilizado."
+          }
+        }
+      }
+    },
+    "The questionnaire is missing its canonical URL." : {
+      "comment" : "Questionnaire submission error",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al cuestionario le falta su URL canónica."
           }
         }
       }
@@ -2452,6 +2592,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Muy Grave"
+          }
+        }
+      }
+    },
+    "View blood pressure history" : {
+      "comment" : "Opens the records for this chart in the Heart Health overview.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el historial de presión arterial"
+          }
+        }
+      }
+    },
+    "View heart rate history" : {
+      "comment" : "Opens the records for this chart in the Heart Health overview.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el historial de frecuencia cardíaca"
+          }
+        }
+      }
+    },
+    "View symptom history" : {
+      "comment" : "Opens the records for this chart in the Heart Health overview.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el historial de síntomas"
+          }
+        }
+      }
+    },
+    "View weight history" : {
+      "comment" : "Opens the records for this chart in the Heart Health overview.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el historial de peso"
           }
         }
       }

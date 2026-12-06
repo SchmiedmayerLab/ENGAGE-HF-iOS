@@ -23,6 +23,14 @@ enum RecommendationStyle: CaseIterable {
         }
     }
     
+    var symbol: String {
+        switch self {
+        case .targetReached: "checkmark.circle.fill"
+        case .improvementAvailable: "arrow.up.circle.fill"
+        case .actionRequired, .notStarted: "circle.fill"
+        }
+    }
+
     var localizedInterpretation: String {
         switch self {
         case .targetReached:

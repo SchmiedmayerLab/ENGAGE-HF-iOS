@@ -46,31 +46,30 @@ struct HomeView: View {
                 StudyConcluded(presentingAccount: $presentingAccount)
             } else {
                 TabView(selection: $navigationManager.selectedTab) {
-                    Dashboard(presentingAccount: $presentingAccount)
-                        .tag(Tabs.home)
-                        .tabItem {
-                            Label("Home", systemImage: "house")
-                        }
-                    HeartHealth(presentingAccount: $presentingAccount)
-                        .tag(Tabs.heart)
-                        .tabItem {
-                            Label("Heart Health", systemImage: "heart")
-                        }
-                    Medications(presentingAccount: $presentingAccount)
-                        .tag(Tabs.medications)
-                        .tabItem {
-                            Label("Medications", systemImage: "pill.fill")
-                        }
-                    Education(presentingAccount: $presentingAccount)
-                        .tag(Tabs.education)
-                        .tabItem {
-                            Label("Education", systemImage: "brain")
-                        }
+                    Tab("Home", systemImage: "house", value: Tabs.home) {
+                        Dashboard(presentingAccount: $presentingAccount)
+                    }
+                    Tab("Heart Health", systemImage: "heart", value: Tabs.heart) {
+                        HeartHealth(presentingAccount: $presentingAccount)
+                    }
+                    Tab("Medications", systemImage: "pill.fill", value: Tabs.medications) {
+                        Medications(presentingAccount: $presentingAccount)
+                    }
+                    Tab("Education", systemImage: "brain", value: Tabs.education) {
+                        Education(presentingAccount: $presentingAccount)
+                    }
                 }
             }
         }
             .sheet(isPresented: $navigationManager.showHealthSummary) {
-                HealthSummaryView()
+                NavigationStack {
+                    HealthSummaryView()
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                DismissButton()
+                            }
+                        }
+                }
             }
             .sheet(item: $navigationManager.questionnaireId) { questionnaireId in
                 QuestionnaireSheetView(questionnaireId: questionnaireId)

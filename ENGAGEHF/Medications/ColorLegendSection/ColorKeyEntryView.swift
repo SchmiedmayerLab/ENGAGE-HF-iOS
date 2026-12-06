@@ -10,23 +10,17 @@ import SwiftUI
 
 
 struct ColorKeyEntryView: View {
-    let color: Color
-    let interpretation: String
-    
-    
+    let style: RecommendationStyle
+
     var body: some View {
-        HStack(alignment: .center) {
+        HStack {
             Circle()
-                .fill(color)
-                .frame(width: 12)
-            Text(interpretation)
+                .fill(style.color)
+                .frame(width: 10, height: 10)
+                .accessibilityHidden(true)
+            Text(style.localizedInterpretation)
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
         }
-    }
-}
-
-
-#Preview {
-    List {
-        ColorKeyEntryView(color: .green, interpretation: "Target does reached.")
     }
 }

@@ -18,6 +18,7 @@ struct IntervalSummary: View {
     let idealHeight: CGFloat
     let accessibilityLabel: String
     
+    @Environment(\.isHeartHealthOverview) private var isOverview
     @ScaledMetric private var valueTextSize: CGFloat = 25.0
     
     
@@ -31,23 +32,42 @@ struct IntervalSummary: View {
     
     
     var body: some View {
-        VStack(alignment: .leading) {
-            if averaged {
-                Text("Average")
-                    .font(.subheadline.bold())
+        if isOverview {
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
+                if averaged {
+                    Text("Average")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                measurement
+                Spacer(minLength: 2)
+                Text(displayInterval)
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            DisplayMeasurement(
-                quantity: quantity,
-                units: unit,
-                type: accessibilityLabel,
-                quantityTextSize: valueTextSize
-            )
-            Text(displayInterval)
-                .font(.headline)
-                .foregroundStyle(.secondary)
-        }
+        } else {
+            VStack(alignment: .leading) {
+                if averaged {
+                    Text("Average")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.secondary)
+                }
+                measurement
+                Text(displayInterval)
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
+            }
             .frame(idealHeight: idealHeight)
+        }
+    }
+
+    private var measurement: some View {
+        DisplayMeasurement(
+            quantity: quantity,
+            units: unit,
+            type: accessibilityLabel,
+            quantityTextSize: valueTextSize
+        )
     }
 }
 

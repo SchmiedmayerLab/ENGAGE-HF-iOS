@@ -13,7 +13,8 @@ import SwiftUI
 
 struct SymptomsContentView: View {
     @Environment(VitalsManager.self) private var vitalsManager
-    @State private var symptomsType: SymptomsType = .overall
+    @Binding var symptomsType: SymptomsType
+    var showsChart = true
     
     
     private var listDisplayData: [VitalListMeasurement] {
@@ -39,7 +40,9 @@ struct SymptomsContentView: View {
     
     
     var body: some View {
-        SymptomsGraphSection(symptomsType: $symptomsType)
+        if showsChart {
+            SymptomsGraphSection(symptomsType: $symptomsType)
+        }
         DescriptionSection(
             localizedExplanation: symptomsType.localizedExplanation,
             quantityName: symptomsType.fullName
@@ -55,7 +58,8 @@ struct SymptomsContentView: View {
 
 
 #Preview {
-    SymptomsContentView()
+    @Previewable @State var symptomsType = SymptomsType.overall
+    SymptomsContentView(symptomsType: $symptomsType)
         .previewWith(standard: ENGAGEHFStandard()) {
             VitalsManager()
         }
