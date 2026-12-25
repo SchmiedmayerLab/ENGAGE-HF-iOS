@@ -8,14 +8,14 @@
 
 version: 2
 multi-ecosystem-groups:
-  weekly-dependencies:
+  monthly-dependencies:
     schedule:
-      interval: "weekly"
+      interval: "monthly"
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     patterns: ["*"]
-    multi-ecosystem-group: "weekly-dependencies"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
       exclude: ["SchmiedmayerLab/*"]
@@ -23,6 +23,6 @@ updates:
   - package-ecosystem: "gitsubmodule"
     directory: "/"
     patterns: ["*"]
-    multi-ecosystem-group: "weekly-dependencies"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
