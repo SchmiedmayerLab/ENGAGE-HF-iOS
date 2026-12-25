@@ -16,3 +16,13 @@ updates:
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: "weekly-dependencies"
+    cooldown:
+      default-days: 7
+      exclude: ["SchmiedmayerLab/*"]
+  # The UI tests run against the backend in the ENGAGE-HF-Firebase submodule.
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly-dependencies"
+    cooldown:
+      default-days: 7
